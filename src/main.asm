@@ -13,13 +13,19 @@ SL_SQUARES      = 1             ; the multiply's tables: the kit needs this slic
 SL_DATA         = 2             ; help pages: the kit reads them from this slice
 SL_DID          = 3             ; Defence in Depth: what the kit calls, and its kernel
 SL_DID2         = 4             ; and its rules
+SL_CT           = 5             ; Crack Time
+SL_RO           = 6             ; Rule Order
 
         include "kit_defs.inc"
 
-NITEMS          = 1             ; rooms on the menu, 1 to 4
+NITEMS          = 3             ; rooms on the menu: four to a page
 ROOM_DID        = 1             ; room numbers: the order of the tables in cart_rooms.inc
 ROOM_DIDGAME    = 2             ; Defence in Depth is two rooms: its help page, then the game
+ROOM_CT         = 3
+ROOM_RO         = 4
 HELP_DID        = 0             ; help page numbers: the order in help.inc
+HELP_CT         = 1
+HELP_RO         = 2
 
 ; Each room's variables, laid over one another from ROOMZP. Only one room
 ; runs at a time. Each block must end by $F4, to leave the stack 12 bytes.
@@ -29,8 +35,14 @@ MENUZP_END
         org ROOMZP
         include "rooms/did_zp.inc"
 DIDZP_END
-        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Defence in Depth to", DIDZP_END-1
-        IF MENUZP_END > $F4 || DIDZP_END > $F4
+        org ROOMZP
+        include "rooms/ct_zp.inc"
+CTZP_END
+        org ROOMZP
+        include "rooms/ro_zp.inc"
+ROZP_END
+        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Defence in Depth to", DIDZP_END-1, "- Crack Time to", CTZP_END-1, "- Rule Order to", ROZP_END-1
+        IF MENUZP_END > $F4 || DIDZP_END > $F4 || CTZP_END > $F4 || ROZP_END > $F4
             ECHO "a room's variables leave under 12 bytes for the stack"
             ERR
         ENDIF
@@ -50,6 +62,7 @@ ZPEND   = DIDZP_END             ; the deepest block, for the tests' stack check
         rorg $F000
         include "help.inc"
         include "did_text.inc"  ; Defence in Depth's lines of text, from tools/make_did.py
+        include "ct_text.inc"   ; Crack Time's, from tools/make_ct.py
         ECHO "slice 2, data:", [$F800 - *]d, "bytes free"
 
         org SL_DID * $800
@@ -62,9 +75,19 @@ ZPEND   = DIDZP_END             ; the deepest block, for the tests' stack check
         include "rooms/did_rules.inc"
         ECHO "slice 4, its rules:", [$F800 - *]d, "bytes free"
 
-; The empty slices, up to the fixed one.
-        org 5 * $800
+        org SL_CT * $800
         rorg $F000
-        ds (SLICES - 6) * $800, $FF
+        include "rooms/ct.inc"
+        ECHO "slice 5, Crack Time:", [$F800 - *]d, "bytes free"
+
+        org SL_RO * $800
+        rorg $F000
+        include "rooms/ro.inc"
+        ECHO "slice 6, Rule Order:", [$F800 - *]d, "bytes free"
+
+; The empty slices, up to the fixed one.
+        org 7 * $800
+        rorg $F000
+        ds (SLICES - 8) * $800, $FF
 
         include "kit_fixed.inc"

@@ -8,8 +8,8 @@ ROM      := build/$(NAME).bin
 GEN      := build/gen
 DASM_INC := $(shell dirname $$(dirname $$(readlink -f $$(which dasm))))/machines/atari2600
 PY       := python3
-SRC      := $(wildcard src/*.asm src/*.inc src/rooms/*.inc $(KIT)/src/*.inc) $(GEN)/did_text.inc
-TABLES   := $(GEN)/font.inc $(GEN)/dither.inc $(GEN)/squares.inc $(GEN)/did_text.inc
+SRC      := $(wildcard src/*.asm src/*.inc src/rooms/*.inc $(KIT)/src/*.inc) $(GEN)/did_text.inc $(GEN)/ct_text.inc $(GEN)/ro_tab.inc
+TABLES   := $(GEN)/font.inc $(GEN)/dither.inc $(GEN)/squares.inc $(GEN)/did_text.inc $(GEN)/ct_text.inc $(GEN)/ro_tab.inc
 
 all: $(ROM)
 
@@ -29,6 +29,16 @@ $(GEN)/did_text.inc: tools/make_did.py sims/did_model.py
 	@mkdir -p $(GEN)
 	$(PY) tools/make_did.py $(GEN)/did_text.inc $(GEN)/did_tab.inc $(GEN)/did_pic.inc
 
+# Crack Time's text and tables, from its model.
+$(GEN)/ct_text.inc: tools/make_ct.py sims/ct_model.py
+	@mkdir -p $(GEN)
+	$(PY) tools/make_ct.py $(GEN)/ct_text.inc $(GEN)/ct_tab.inc
+
+# Rule Order's tables, from its model.
+$(GEN)/ro_tab.inc: tools/make_ro.py sims/ro_model.py
+	@mkdir -p $(GEN)
+	$(PY) tools/make_ro.py $(GEN)/ro_tab.inc
+
 # The ROM must be exactly 128K: 64 slices of 2K.
 $(ROM): $(SRC) $(TABLES)
 	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/$(NAME).lst -sbuild/$(NAME).sym
@@ -40,6 +50,10 @@ test: $(ROM)
 	$(PY) tests/test_scaffold.py
 	$(PY) sims/did_model.py
 	$(PY) tests/test_did.py
+	$(PY) sims/ct_model.py
+	$(PY) tests/test_ct.py
+	$(PY) sims/ro_model.py
+	$(PY) tests/test_ro.py
 
 release: $(ROM)
 	@mkdir -p downloads
@@ -47,7 +61,7 @@ release: $(ROM)
 
 # Frame by frame in the 6507 model, with the longest time of each watched routine:
 #   make run ARGS="--frames 300 fire@60 fire@120"
-WATCH := MenuLine@0,DidWork@3,DidPlace@3,DidStart@4,DidInput@4,DidStep@4,DidThink@4,DidWalls@4,DidSums@4,DataStr,DrawStr,HelpStep
+WATCH := MenuLine@0,DidWork@3,DidPlace@3,DidStart@4,DidInput@4,DidStep@4,DidThink@4,DidWalls@4,DidSums@4,CtPass@5,CtLive@5,CtBar@5,CtInput@5,CtClock@5,CtPiece@5,RoInput@6,RoBuild@6,RoHalf@6,RoEval@6,DataStr,DrawStr,HelpStep
 run: $(ROM)
 	$(PY) $(KIT)/tools/run_rom.py $(ROM) build/$(NAME).sym --watch $(WATCH) $(ARGS)
 
