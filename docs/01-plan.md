@@ -1,6 +1,6 @@
 # Hands-on Security Lab: the plan
 
-**Status, 2026-11-29:** a scaffold that builds and passes its test, and a plan. No room is written. Defence in Depth is first.
+**Status, 2026-11-29:** Defence in Depth's level 1 is built and passes its test. Its levels 2 and 3 are next. No other room is started.
 
 ## What it is
 
@@ -37,15 +37,15 @@ These judgements were made from each toy's README and specification, not from pl
 
 Each of these limits this cartridge as it limits the AI lab. `kit/KIT.md` has the list. The ones that matter first here:
 
-- **Colour.** The kit's picture is one colour. Defence in Depth wants each wall its own colour, so it needs a kernel of its own, which the kit allows (`KIT.md`, "A kernel of your own").
-- **Sound.** None. A game wants some: an alarm when the attacker is caught.
+- **Colour.** The kit's picture is one colour. Defence in Depth has a kernel of its own for its walls, which the kit allows (`KIT.md`, "A kernel of your own"). It needed nothing changed in the kit.
+- **Sound.** The kit makes none and leaves the registers to the room. Defence in Depth has its own.
 - **A menu with pages.** Four rooms at most.
 
 Changes to the kit are made in `../atari-lab-kit`, not in `kit/`: `KIT.md`, "Changing the kit".
 
 ## Order of work
 
-1. **Defence in Depth, level 1**, with its Python model and its test. This also settles the look of the cartridge: the wall picture, the attacker, the text lines.
-2. Levels 2 and 3.
-3. A landing page and a place to play it, as Hands-on AI Lab has at hands-on-ai.retroverse.studio. Not started; Michael's call when.
+1. **Defence in Depth, level 1.** Done: `rooms/defence-in-depth.md`. Michael has not yet played it.
+2. Levels 2 and 3. Level 2 first: a budget, costs on the controls' lines, a way to seek funding.
+3. A landing page and a place to play it. Done 2026-11-29 at Michael's word: https://retroverse-studios.github.io/hands-on-security-lab/. It has no address under retroverse.studio yet, and no card on the studio's site.
 4. Crack Time, then the Cipher Bureau, then Rule Order.

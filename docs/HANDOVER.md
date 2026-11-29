@@ -1,23 +1,33 @@
-# Handover: starting Hands-on Security Lab
+# Handover: Hands-on Security Lab
 
-Written 2026-11-29 at the end of the session that built Hands-on AI Lab and lifted the lab kit out of it. For whoever picks this up next, person or AI. Michael Borck sets the direction and decides.
+Written 2026-11-29 at the end of the session that built Hands-on AI Lab and lifted the lab kit out of it, and brought up to date the same day when Defence in Depth's level 1 was built. For whoever picks this up next, person or AI. Michael Borck sets the direction and decides.
 
 ## What exists
 
-Three folders side by side:
+Three folders side by side in `/Volumes/Crucial X9/Projects/retroverse/`:
 
 | Folder | What | State |
 |---|---|---|
-| `atari-lab-kit` | The framework: the frame, the 96 by 80 picture, text, cursor, menu, multiply, a cycle-exact 6507, test tools. Its manual is `KIT.md` | On GitHub as `retroverse-studios/atari-lab-kit`, public |
+| `atari-lab-kit` | The framework: the frame, the 96 by 80 picture, text, cursor, menu, multiply, a cycle-exact 6507, test tools. Its manual is `KIT.md` | On GitHub, public, as `retroverse-studios/atari-lab-kit` |
 | `ai-on-the-2600` | Hands-on AI Lab: four rooms, live at hands-on-ai.retroverse.studio | On GitHub as `retroverse-studios/hands-on-ai-lab` |
-| `hands-on-security-lab` | **This one.** A scaffold: a menu with one room, Defence in Depth, which is a help page and nothing more | On GitHub as `retroverse-studios/hands-on-security-lab`, **private** for now |
+| `hands-on-security-lab` | **This one.** A menu with one room, Defence in Depth, playable at its first level of three | On GitHub, public since 2026-11-29, as `retroverse-studios/hands-on-security-lab`. Its site is https://retroverse-studios.github.io/hands-on-security-lab/ |
 
 In this folder:
 
-- `make` builds `build/hands-on-security-lab.bin`, 128K, cartridge type 3E. `make test` passes.
-- `kit/` is a copy of the lab kit. **Do not edit it here.**
-- `docs/01-plan.md` is the plan, `docs/rooms/defence-in-depth.md` the game's design, `docs/decisions.md` what is settled.
-- `play/` is the browser player. There is no landing page yet.
+- `make` builds `build/hands-on-security-lab.bin`, 128K, cartridge type 3E. `make test` passes, and takes about three minutes: the game's test runs 10,800 frames in a 6507 written in Python.
+- **The game is 6507 code.** `src/rooms/did.inc` is what the kit calls, and the kernel. `src/rooms/did_rules.inc` is the rules, in a slice of their own.
+- `sims/did_model.py` is the same rules in Python: the answer key `tests/test_did.py` marks the cartridge against. It is not the game. `tools/make_did.py` writes the controls, the text and the picture's tables into the ROM from it, so they are written down once.
+- `docs/rooms/defence-in-depth.md` is the room's specification: what is built, what was measured, what is not checked, and the design of levels 2 and 3.
+- `kit/` is a copy of the lab kit. **Do not edit it here.** The game's picture needed no change to it; its sound needed one, made in the kit's repository.
+- `docs/01-plan.md` is the plan and `docs/decisions.md` what is settled.
+- `index.html` is the landing page, with its pictures in `assets/`. `play/` is the browser player and `downloads/` the ROM it plays: run `make release` after a build that should be published. GitHub Pages serves `main`, so a push publishes.
+- The painting at the top of the page is made by `tools/make_scene.py`, which rewrites the `<svg class="scene">` in `index.html`. The screenshots in `assets/` are the cartridge's own: `docs/sources.md` says how they were taken.
+
+## Michael has not yet
+
+- **Said what he thinks of it.** He has started playing level 1 in the browser. Decision 7 in `docs/decisions.md` lists what was chosen while building it, for him to say yes or no to.
+- **Heard the sound.** Decision 8. It was built the same day, after he asked whether it was worth adding.
+- Said how a level should be chosen. He asked how to change the level: there is no way yet, because there is one level.
 
 ## Read, in this order
 
@@ -39,25 +49,30 @@ Every room went through the same steps, and every bug found was found by them.
 
 When the cartridge and the model disagree, the test says at which step, and the frame-by-frame runner prints the last 40 instructions before a crash. That is how each of the AI lab's bugs took minutes to find.
 
-## First tasks, suggested
+## Next tasks, suggested
 
-1. **The model**: `sims/did_model.py`. Walls, gaps, the attacker's path, the detection clock, the sealed-wall probing. Tune it until a well-spread board is contained about 85% of the time and a lined-up one never, as the toy is. Decide wrap or no wrap there.
-2. **The picture**: a kernel of its own for three coloured walls with gaps, from 15 bytes of zero page, with the kit's text lines under it. This is the one hard piece of 6507 work. The 40-block playfield timing is solved in B3/S23's `fastkernel.inc` (path in the design page).
-3. **Level 1**: the cursor, placing and removing controls, launching the attack, the attacker moving, caught or breached. With its test.
-4. Levels 2 and 3.
+1. **Michael plays level 1**, and decision 7's list is settled.
+2. **Level 2**, the budget. In the model first: a cost for each control, $400k to spend, seeking funding. The controls' lines of text already come from the model, so the cost goes on them there. The room has 4 bytes of memory left: put a gap's place and its control in one byte to get 14 back.
+3. **Level 3**, cut down, last.
+4. A look in Stella or Gopher2600, and on a console. The kit's own tests run Gopher2600: `kit/tests/3e/gopher_run.py`.
 
 ## Things to know
 
 - **The kit is shared.** Hands-on AI Lab is being worked on in another session at the same time. A change to the kit is made in `../atari-lab-kit`: pull, change one thing, `make test` there, commit, add a line to its `CHANGES.md`, then copy it in here with `python3 ../atari-lab-kit/tools/vendor.py .`. `make test` here fails if `kit/` was edited in place.
-- **What this game will want from the kit and does not have**: sound; perhaps a way to position a sprite from a room's kernel. Add them to the kit, not here, so the AI lab gets them too. The fixed slice has about 400 bytes free.
-- **A room has 86 bytes of memory** and a 2K slice. A game in three levels with 16 named controls is a lot of text: put strings in the data slice or a slice of their own, and reach them as the help pages are reached.
-- **The menu holds four rooms** until the kit's menu has pages.
+- **Sound** is the room's own: `DidSound` in `src/rooms/did.inc` writes the sound registers every frame. The kit only makes a new room quiet. The fixed slice has 358 bytes free.
+- **A room has 86 bytes of memory** and a 2K slice. Defence in Depth's text is in the data slice, drawn through `DataStr` in `src/cart_fixed.inc`, and its rules are in a second slice, called through `DidFar` there. Both are patterns the next room can use.
+- **A room with a kernel of its own cannot show a help page in the same room**: the kit's picture is not drawn. So Defence in Depth is two rooms, and its help page sets `nextroom`.
+- **Putting a missile in place** is the room's own `DidPos`, a copy of the routine the kit uses for its cursor. If a second room needs it, it belongs in the kit.
+- **The kit's menu has pages** since kit d04bb16, so more than four rooms fit.
 - **Michael's rules for these cartridges**: no ARM or other processor in the cartridge; any bank switching is fine; paddles, SaveKey and AtariVox are welcome later. He owns an UnoCart, a PlusCart and a Harmony and can test on a real console. The 3E format has not yet been tried on them: `kit/tests/3e/HARDWARE.md`.
 - **Record as you go**, as the AI lab does: `docs/decisions.md` for what Michael decides, in his words; `docs/sources.md` for where each claim comes from and whether it was measured, read or remembered.
-- **This repository is private on GitHub.** Ask Michael before making it public or putting up a site. The AI lab's repository and site were set up at his word.
+- **This repository is public, and a push to `main` changes the site.** Michael asked for both on 2026-11-29: decision 9. Ask before pushing. The site has no address of its own yet: `hands-on-security.retroverse.studio` needs a DNS record only Michael can add, and then a `CNAME` file here, as the AI lab has.
+- **The landing page is over the top on purpose and every claim on it is true.** The painting is grander than the cartridge; the words under it say what is built and what is not. Keep both halves of that when the page changes.
 
 ## Not checked
 
-- The judgements of which Security Toys fit a 2600 were made from their READMEs and specifications. None was played, and none of the 2600 versions has been tried.
-- The kernel-of-its-own hook is tested with colour bars in the kit's example, in two emulators. It has not been used for a playfield picture with a sprite, which is what this game needs.
-- No lab ROM has run on a real console.
+- Nobody has played Defence in Depth. It has been driven by scripts, and looked at as screenshots.
+- No lab ROM has run on a real console, and this one has not run in Stella or Gopher2600. The picture was seen in one emulator, the atari-2600 checker's.
+- The judgements of which other Security Toys fit a 2600 were made from their READMEs and specifications. None was played.
+- The browser player runs the ROM: `kit/tools/check_page.py` powers it on in headless Chrome and finds the menu. Nobody has played a game through in it, or listened to it.
+- The landing page was looked at as screenshots from headless Chrome, at 1440 and 390 pixels wide. Its moving parts were not watched moving, and it was not opened in Safari or Firefox.

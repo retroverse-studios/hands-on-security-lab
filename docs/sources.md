@@ -6,19 +6,29 @@ Where each claim in this folder comes from, and how it was read.
 
 | Claim | Where it comes from |
 |---|---|
-| The scaffold builds to 131,072 bytes and passes its test: the menu, the way into Defence in Depth, its help page, SELECT back, every frame 262 lines | `make test`, run 2026-11-29 |
+| The cartridge builds to 131,072 bytes. The menu, the way into Defence in Depth's help page and its game, SELECT back from both, every frame 262 lines | `tests/test_scaffold.py`, run 2026-11-29 |
+| Defence in Depth, level 1: the cartridge's variables are the model's after every frame, over about 10,800 frames; its walls, gauges, text and playfield are the model's at 17 points; all five verdicts turn up; every frame is 262 lines | `tests/test_did.py`, run 2026-11-29 in the kit's 6507 |
+| The sound registers are the model's after every frame; the menu is quiet after SELECT in the middle of a note | The same test. What is sent to the sound chip, not how it sounds: nobody has listened |
+| How often each kind of board is contained: the table in `rooms/defence-in-depth.md` | `python3 sims/did_model.py`, 400 attacks a board, 2,000 for the fully plugged one |
+| The longest each unit of work takes: the table in the same page | `make run` with a script of pushes, and a second script that plugs all 14 gaps, 2026-11-29 |
+| The picture: walls, gaps, stripes, cursor, attacker, clock, gauges, text. The attacker waits at clocks 78 to 81; the cursor sat at 92 to 99 over a gap at block 19 | Screenshots from the atari-2600 checker's emulator (6502.ts, `--cart 3E`), looked at by Claude, 2026-11-29. Not Stella, not Gopher2600, not a console, not a person playing |
 | What the lab kit does and how fast | The kit's own tests and Hands-on AI Lab's, in those folders. `kit/KIT.md` and `../ai-on-the-2600/docs/sources.md` |
 
 ## 2. Read
 
 | Claim | How it was read |
 |---|---|
+| The mirrored playfield: left and right halves written in one line, the right PF2 on cycle 48 | `../game-of-life/games/01-b3s23/src/kernel.inc` and the atari-2600 skill's `gotchas.md`, "Learned on B3/S23". By the same author |
 | Defence in Depth's rules: the three levels, the 16 controls with their costs and C, I, A values, 14 gaps, the attacker's path, the detection time of 1.0 to 3.8 seconds, the 9% chance a probed control fails, the funding odds, level 3's threats and costs | [`defence-in-depth/SPECIFICATION.md`](https://github.com/michael-borck/security-toys/blob/main/defence-in-depth/SPECIFICATION.md) in the security-toys repository, read 2026-11-29. The toy itself was not played |
 | What the other Security Toys teach | That repository's `README.md`, and the first section of `crack-time/SPEC.md` and `rule-order/SPEC.md`, read the same day |
+| The landing page's numbers: how often each board is contained | `sims/did_model.py`, `checks()`, run 2026-11-29. 400 attacks a board, 2,000 for every gap plugged, of which 1,998 were contained |
+| The landing page's screenshots in `assets/` | Taken 2026-11-29 from `downloads/hands-on-security-lab.bin` with the atari-2600 skill's `check.mjs` (the 6502.ts engine, as the browser player), a script of stick pushes, and `kit/tools/look.py` to lay each pair of frames over each other. One game: eleven gaps plugged, an attack, caught at frame 1239. `breach.png` is fire on a fresh board |
+| That the browser player runs the ROM | `kit/tools/check_page.py`, run 2026-11-29 here: the menu shows in headless Chrome |
 
 ## 3. Guesses
 
 - Every "fit" in `01-plan.md`. No 2600 version of any toy has been tried.
-- That three coloured walls of 40 blocks with gaps, a moving sprite and two lines of text fit a kernel on this kit. The kit's kernel hook has only been tested with colour bars.
-- The numbers in `rooms/defence-in-depth.md` under "Numbers to start from".
+- That the mirrored playfield's write on cycle 48 shows the same on a real console as in the emulator. B3/S23's gotcha notes say it was confirmed in Gopher2600 for that game; it has not been for this kernel.
+- That 30 clocks a second and 0.5 to 3.8 seconds feel right. Worked out from the toy's 150 pixels a second on its 800-pixel stage, and its 1.0 to 3.8 seconds. Nobody has played it.
+- That levels 2 and 3 fit. Level 1 uses 82 of the room's 86 bytes of memory.
 - That a real published hash can run on a 6507 in a time worth watching.

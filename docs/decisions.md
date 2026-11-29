@@ -28,8 +28,54 @@ The framework is `../atari-lab-kit`. This cartridge keeps a copy in `kit/`. A ch
 
 **Status:** Proposed, 2026-11-29. Accepted for Hands-on AI Lab as its decision 17: one idea per room, playable in 90 seconds, a named "wait, what?" moment, a spec per room. Assumed here, since Security Toys has the same rules.
 
+## 6. A 6502 game, simplified as needed, behind a menu, with Defence in Depth the showcase
+
+**Status:** Accepted, 2026-11-29. Michael, on being told the next step was a Python model: "I thought this was being ported to run on the Atari 2600. So we simplify as needed, does that make sense. Not python, but 6502 game. Some menu systems to select the various Security related stuff and go. With the Defence in Depth being the showcase of the cartridge."
+
+So: the game is 6507 code on the cartridge. Where the toy does not fit the console, it is cut down, not dropped. The cartridge is a menu of security rooms, and Defence in Depth is the one it is shown by.
+
+The Python in `sims/` stays, as the answer key the cartridge's test is marked against. It is not the game and is not on the cartridge. Michael has not been asked about that in so many words: it is how this lab and the AI lab are made (`../CLAUDE.md`), and how every fault in level 1 was found.
+
+## 7. Defence in Depth, level 1: what was chosen while building it
+
+**Status:** Proposed, 2026-11-29. Built this way and working. Michael has not seen it. Each can be changed; `rooms/defence-in-depth.md` has the reasons.
+
+- The corridors stop at two pillars. They do not wrap round.
+- A plugged gap is striped: wall on every other line.
+- A control is chosen with fire, then left and right, then fire.
+- Fire on the attacker launches the attack, and the cursor starts there. RESET gives new walls. Michael's first question on playing it was "How do I add a defence": the text lines now say `DOWN:DEFEND` and `FIRE: PLUG`.
+- The dice are seeded: the first board is the same for everybody.
+- No Watch mode.
+- At a sealed wall the attacker probes the plug next door, not any plug of the wall.
+- The attacker moves 30 clocks a second, and the detection clock allows 0.5 to 3.8 seconds of searching.
+- The controls' names are cut to 15 characters: `FIRE AND UPS`, `TRAINING`, `POLICIES`, `BACKGROUND CHKS`, `IR PLAN, DRILLS`.
+- Defence in Depth is two rooms to the kit, the help page and the game, and two slices of ROM.
+
+## 8. Sound
+
+**Status:** Proposed, 2026-11-29. Michael asked: "Is it worth adding sound? a low ping simulating an attack, a high ping if successful, music building if attack underway and getting closer to goal or something?" It was built to that for him to hear: `rooms/defence-in-depth.md`, "Sound". He has not heard it.
+
+"A high ping if successful" was read as the defender's success: three rising pings when the attacker is caught, and a low falling buzz for a breach. If he meant the attacker's success, the two swap.
+
+The kit was changed for it, by the kit's own rules: it now sets both volumes to 0 when a room starts (kit f2d37a9, its `CHANGES.md`). Hands-on AI Lab gets that when it next copies the kit in, and has nothing to change.
+
+## 9. Public, with a landing page that looks better than the game
+
+**Status:** Accepted, 2026-11-29. Michael, his typing tidied: "Please make it public and add an over the top landing page, make it look better than it is, because it is on an Atari, and yet nothing is flash on an Atari."
+
+Done the same day. The repository is public, and GitHub Pages serves `main` at https://retroverse-studios.github.io/hands-on-security-lab/.
+
+How the page was built, for him to say yes or no to:
+
+- **The top is box art.** A fortress of three walls in the cartridge's colours, a vault, a beam, a sunset, all drawn in SVG by `tools/make_scene.py`. The attacker is a blazing cube. A line in the corner says "Artist's impression" and shows the attacker at its real size.
+- **Everything under it is the cartridge.** A television showing six real screenshots, the numbers from the room's specification as bars, the player, the rooms.
+- **Every claim is true, the loud ones too.** The page says level 1 of 3, one room of six, and that nobody has run it on a real console.
+- **No address of its own yet.** `hands-on-security.retroverse.studio` needs a DNS record, as `hands-on-ai` has, and then a `CNAME` file here.
+- **No card on retroverse.studio yet.** That is the studio site's repository.
+
 ## Not yet decided
 
-- The details of Defence in Depth: `rooms/defence-in-depth.md`, "Still to decide".
+- Decision 7's list, and decision 4's levels 2 and 3.
+- How a level is chosen. The kit's menu holds four rooms.
 - Which rooms follow, and in what order. `01-plan.md` proposes Crack Time, the Cipher Bureau, Rule Order.
-- When this repository goes public, and a landing page. It is on GitHub, private, since 2026-11-29; the lab kit is public. Hands-on AI Lab is at `retroverse-studios/hands-on-ai-lab` and hands-on-ai.retroverse.studio.
+- The site's address, and a card for it on retroverse.studio. Decision 9.
