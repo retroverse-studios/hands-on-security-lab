@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://hands-on-security.retroverse.studio/assets/box.jpg">
 <meta property="og:url" content="https://hands-on-security.retroverse.studio/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Security ideas you can play with, on an Atari 2600. Three rooms so far: slow an attacker down through three walls, watch the console crack your password, and put six firewall rules in the right order. The console does every sum.">
+<meta name="description" content="Security ideas you can play with, on an Atari 2600. Five rooms: slow an attacker down through three walls, watch the console crack your password, put six firewall rules in order, set an alert threshold, and break a cipher by counting. The console does every sum.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090312'/%3E%3Crect x='3' y='9' width='10' height='4' fill='%23429e82'/%3E%3Crect x='17' y='9' width='12' height='4' fill='%23429e82'/%3E%3Crect x='3' y='16' width='18' height='4' fill='%234248c8'/%3E%3Crect x='25' y='16' width='4' height='4' fill='%234248c8'/%3E%3Crect x='3' y='23' width='6' height='4' fill='%239246c0'/%3E%3Crect x='13' y='23' width='16' height='4' fill='%239246c0'/%3E%3Crect x='13' y='2' width='4' height='4' fill='%23ff3b4f'/%3E%3C/svg%3E">
 <style>
 /* The landing page. The top of it is a box-art painting done in SVG, far
@@ -114,7 +114,7 @@ h2 { font-size: 1.7rem; margin: 4.5rem 0 1rem; }
 
 /* ---- the ticker ---- */
 .ticker { overflow: hidden; background: var(--sun); color: #1a0520; border-block: 3px solid #1a0520; font: 900 .95rem/1 var(--loud); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
-.ticker div { display: inline-block; padding: .7rem 0; animation: tick 60s linear infinite; }
+.ticker div { display: inline-block; padding: .7rem 0; animation: tick 72s linear infinite; }
 .ticker span { margin: 0 1.1rem; }
 .ticker span::after { content: "\2605"; margin-left: 2.2rem; color: #c4003f; }
 @keyframes tick { to { transform: translateX(-50%); } }
@@ -587,8 +587,8 @@ footer p { max-width: 48rem; }
 </section>
 
 <div class="ticker" aria-hidden="true"><div>
-  <span>Three walls</span><span>Sixteen security controls</span><span>One red square</span><span>A console that cracks passwords</span><span>Six firewall rules, three of them dead</span><span>Two channels of sound</span><span>262 lines every frame</span><span>1.19 MHz of raw power</span><span>No processor in the cartridge</span><span>Risk never reaches zero</span><span>As seen on no television yet</span>
-  <span class="again">Three walls</span><span class="again">Sixteen security controls</span><span class="again">One red square</span><span class="again">A console that cracks passwords</span><span class="again">Six firewall rules, three of them dead</span><span class="again">Two channels of sound</span><span class="again">262 lines every frame</span><span class="again">1.19 MHz of raw power</span><span class="again">No processor in the cartridge</span><span class="again">Risk never reaches zero</span><span class="again">As seen on no television yet</span>
+  <span>Three walls</span><span>Sixteen security controls</span><span>One red square</span><span>A console that cracks passwords</span><span>Six firewall rules, three of them dead</span><span>3,659 alerts a day</span><span>403 septillion keys</span><span>Two channels of sound</span><span>262 lines every frame</span><span>1.19 MHz of raw power</span><span>No processor in the cartridge</span><span>Risk never reaches zero</span><span>As seen on no television yet</span>
+  <span class="again">Three walls</span><span class="again">Sixteen security controls</span><span class="again">One red square</span><span class="again">A console that cracks passwords</span><span class="again">Six firewall rules, three of them dead</span><span class="again">3,659 alerts a day</span><span class="again">403 septillion keys</span><span class="again">Two channels of sound</span><span class="again">262 lines every frame</span><span class="again">1.19 MHz of raw power</span><span class="again">No processor in the cartridge</span><span class="again">Risk never reaches zero</span><span class="again">As seen on no television yet</span>
 </div></div>
 
 <main class="wrap">
@@ -605,7 +605,7 @@ footer p { max-width: 48rem; }
     <p>In 1981 the painting on the box showed a starfighter and the screen showed four blocks. This page does the same and admits it. Nothing on an Atari 2600 is flash, so all the flash is up top.</p>
     <p>Under the painting is a real game. Hands-on Security Lab is a cartridge of security ideas you can play with, and its first room is Defence in Depth. You get three walls full of gaps, and sixteen controls to plug them with: a perimeter fence, CCTV, staff training, a firewall. Then you press fire and an attacker comes for the vault.</p>
     <p>You cannot stop them. Leave the open gaps far apart and the attacker has to run along each corridor looking for the next one, while the detection clock burns down. Slow them enough and they are caught.</p>
-    <p>Two more rooms came after it. In Crack Time the console is the attacker, and tries every word until it finds yours. In Rule Order you put six firewall rules in the right order, and find out which of them never did anything.</p>
+    <p>Four more rooms came after it. In Crack Time the console is the attacker, and tries every word until it finds yours. In Rule Order you put six firewall rules in the right order, and find out which of them never did anything. In Detection Dial you choose which of ten thousand events somebody has to read. In the Cipher Bureau a cipher with 403 septillion keys falls to a bar chart.</p>
     <p>There is no processor in the cartridge. The console's own 6507, at 1.19 MHz, does every sum.</p>
   </div>
 </section>
@@ -632,12 +632,14 @@ footer p { max-width: 48rem; }
   <p class="keys"><b>Defence in Depth.</b> With the cursor on the attacker, fire launches the attack. Down moves the cursor to a wall, and left and right choose a gap. Fire on an open gap offers a control, left and right go through the others, and fire places it. Fire on a plugged gap takes the control out. This room has sound.</p>
   <p class="keys"><b>Crack Time.</b> Left and right choose a letter of the word, or how the site keeps it. Up and down change it. Fire starts the search, and pauses it.</p>
   <p class="keys"><b>Rule Order.</b> Up and down move the marker. Hold fire and push up or down to carry a rule with it.</p>
+  <p class="keys"><b>Detection Dial.</b> Left and right move the threshold. Up and down change the detector. Fire steps through three thresholds worth seeing.</p>
+  <p class="keys"><b>The Cipher Bureau</b> is on the menu's second page: push down past Detection Dial. Fire scrambles the alphabet again.</p>
   <p class="keys">The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
 </section>
 
 <section id="rooms">
   <h2>The rooms</h2>
-  <p>Three rooms are built. Defence in Depth has the first of its three levels. Three more rooms are planned and not started. Each comes from Michael Borck's <a href="https://securitytoys.borck.education/">Security Toys</a>, web pages that each break one thing people wrongly believe about security.</p>
+  <p>Five rooms are built. Defence in Depth has the first of its three levels; the other two are designed. Each room comes from Michael Borck's <a href="https://securitytoys.borck.education/">Security Toys</a>, web pages that each break one thing people wrongly believe about security.</p>
   <ul class="shelf">
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Security Lab &middot; Room 1</span><span class="b-no">1</span>
@@ -666,29 +668,23 @@ footer p { max-width: 48rem; }
       <div class="where">Breaks "a ruleset is a set"</div>
       <p><b>Six firewall rules in a list, read from the top.</b> Three are spelled right and never reached, because a leftover ACCEPT sits above them. Hold fire and carry it to the bottom. Five of five right, and now the leftover rule is the one that does nothing.</p>
     </li>
-    <li class="later">
-      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on Security Lab</span><span class="b-no">4</span>
-        <span class="b-title">Cipher</span><span class="b-rules"></span><span class="b-window">Planned</span></span>
-      <div class="no">Later</div>
-      <h3>The Cipher Bureau</h3>
-      <div class="where">Breaks "hashing is encryption"</div>
-      <p>Encrypt a word with a key and turn it back. Hash it and there is no way back. Change one letter and the whole fingerprint changes.</p>
-    </li>
-    <li class="later">
-      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on Security Lab</span><span class="b-no">5</span>
-        <span class="b-title">Detection</span><span class="b-rules"></span><span class="b-window">Planned</span></span>
-      <div class="no">Later</div>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Security Lab &middot; Room 4</span><span class="b-no">4</span>
+        <span class="b-title">Detection</span><span class="b-tag">Who reads 3,659 alerts?</span><span class="b-rules"></span>
+        <img src="assets/dial.png" alt="A histogram of the day's scores, three pins for the attacks, and the alerts and analysts at score 37"></span>
+      <div class="no">04 &middot; Playable</div>
       <h3>Detection Dial</h3>
       <div class="where">Breaks base-rate neglect</div>
-      <p>Two histograms and a threshold you move. Catch more attackers and you accuse more innocent people.</p>
+      <p><b>Ten thousand events today, and three were an attack.</b> Set the alert threshold low enough to catch all three and somebody has to read 3,659 alerts: 30.5 analysts, all day. Set it for a queue one person can read and two attacks walk past. Buy the best detector and it is still six analysts.</p>
     </li>
-    <li class="later">
-      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on Security Lab</span><span class="b-no">6</span>
-        <span class="b-title">Query</span><span class="b-rules"></span><span class="b-window">Maybe</span></span>
-      <div class="no">Later, if it fits</div>
-      <h3>Query Builder</h3>
-      <div class="where">Breaks "injection is magic"</div>
-      <p>A database query put together from what you type, a piece at a time. The screen holds 24 characters a line, which is narrow for SQL.</p>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Security Lab &middot; Room 5</span><span class="b-no">5</span>
+        <span class="b-title">Cipher</span><span class="b-tag">403 septillion keys, one bar chart</span><span class="b-rules"></span>
+        <img src="assets/cipher.png" alt="Scrambled letters over twelve bars, with the real letters under them"></span>
+      <div class="no">05 &middot; Playable</div>
+      <h3>The Cipher Bureau</h3>
+      <div class="where">Breaks "a huge keyspace is security"</div>
+      <p><b>Every letter of a message swapped for another.</b> Press fire and the alphabet is scrambled again, one of 403 septillion ways. The console counts the letters sent and draws the twelve commonest. The letters change and the bars never do. The tallest is still E.</p>
     </li>
   </ul>
 </section>
@@ -733,7 +729,9 @@ footer p { max-width: 48rem; }
     ['attack', 'The attack. The red block is the attacker, and the bar across the top is the detection clock.', 'A red block between two walls, a red bar across the top and the words ATTACK! THE CLOCK RUNS'],
     ['caught', 'Caught in the first corridor. The delay won the time.', 'The words CAUGHT! DELAY WON TIME and a score of caught 01, breached 00'],
     ['crack', 'Crack Time. The console is on guess 1,208 for the word CAT, at 232 guesses a second.', 'Lines of text: THE SITE KEEPS 494E7327, GUESS AUR, TRIED 00001208, SPEED 0232 A SECOND, and a short bar'],
-    ['rules', 'Rule Order. The rules with a dash are never reached, and two kinds of traffic get the wrong answer.', 'A list of six firewall rules, three of them with a dash for a number, and five kinds of traffic with what each gets']
+    ['rules', 'Rule Order. The rules with a dash are never reached, and two kinds of traffic get the wrong answer.', 'A list of six firewall rules, three of them with a dash for a number, and five kinds of traffic with what each gets'],
+    ['dial', 'Detection Dial. Catch all three attacks and somebody has to read 3,659 alerts.', 'A histogram of scores with three pins over it, and ALERTS 3659 CAUGHT 3/3, REAL: 1 IN 1220 ALERTS, ANALYSTS TO READ: 30.5'],
+    ['cipher', 'The Cipher Bureau. Every letter swapped for another, and the bars still say which was E.', 'Scrambled letters over twelve bars, and under them the letters each stood for: E T S O N A L M I H R G']
   ];
   var at = 4, img = document.getElementById('shot'), cap = document.getElementById('cap'), timer = null;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

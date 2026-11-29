@@ -27,6 +27,9 @@ Where each claim in this folder comes from, and how it was read.
 | FNV-1a: its starting value `811C9DC5`, its prime `01000193`, and its answers for the empty string, `a` and `foobar` (`811C9DC5`, `E40C292C`, `BF9CF968`) | Remembered, from Fowler, Noll and Vo's published description and test vectors. Not looked up on 2026-11-29. `sims/ct_model.py` checks the three answers, and the cartridge's hash of CAT is the model's |
 | Crack Time's speeds and its worst cases | Measured 2026-11-29 in the kit's 6507 by `tests/test_ct.py`, which prints them |
 | Rule Order's rules, traffic, starting order and the four orders with their scores | [`rule-order/SPEC.md`](https://github.com/michael-borck/security-toys/blob/main/rule-order/SPEC.md), sections 3 and 4, read 2026-11-29. `sims/ro_model.py` reproduces all four. That 60 of the 720 orders get all five right is the model's own count |
+| Detection Dial's events: the three detectors, their bell curves and seeds, the attacks' scores, 4 minutes an alert, 480 a shift | [`detection-dial/SPEC.md`](https://github.com/michael-borck/security-toys/blob/main/detection-dial/SPEC.md) and the toy's `index.html`, read 2026-11-29. `sims/dd_model.py` runs its mulberry32 dice and gets every number in the specification's table |
+| That 26 letters can be swapped about in 403 septillion ways | 26! = 403,291,461,126,605,635,584,000,000, worked out in `sims/cb_model.py` |
+| That swapping letters leaves letter counts as they were, and E and T commonest in English | The Cipher Bureau's exhibit 02 and its specification, read 2026-11-29. The room's message was chosen and its counts are the model's own |
 
 ## 3. Guesses
 

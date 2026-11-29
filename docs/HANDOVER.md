@@ -10,7 +10,7 @@ Three folders side by side in `/Volumes/Crucial X9/Projects/retroverse/`:
 |---|---|---|
 | `atari-lab-kit` | The framework: the frame, the 96 by 80 picture, text, cursor, menu, multiply, a cycle-exact 6507, test tools. Its manual is `KIT.md` | On GitHub, public, as `retroverse-studios/atari-lab-kit` |
 | `ai-on-the-2600` | Hands-on AI Lab: four rooms, live at hands-on-ai.retroverse.studio | On GitHub as `retroverse-studios/hands-on-ai-lab` |
-| `hands-on-security-lab` | **This one.** A menu with three rooms: Defence in Depth, playable at its first level of three, Crack Time and Rule Order | On GitHub, public since 2026-11-29, as `retroverse-studios/hands-on-security-lab`. Its site is https://hands-on-security.retroverse.studio/ |
+| `hands-on-security-lab` | **This one.** A menu with five rooms: Defence in Depth, playable at its first level of three, Crack Time, Rule Order, Detection Dial and the Cipher Bureau | On GitHub, public since 2026-11-29, as `retroverse-studios/hands-on-security-lab`. Its site is https://hands-on-security.retroverse.studio/ |
 
 In this folder:
 
@@ -20,6 +20,8 @@ In this folder:
 - `docs/rooms/defence-in-depth.md` is the room's specification: what is built, what was measured, what is not checked, and the design of levels 2 and 3.
 - **Crack Time** is `src/rooms/ct.inc`, with `sims/ct_model.py`, `tools/make_ct.py`, `tests/test_ct.py` and `docs/rooms/crack-time.md`. The console hashes every guess with FNV-1a. It is the pattern for a room in the kit's picture whose work is a long sum cut into passes.
 - **Rule Order** is `src/rooms/ro.inc`, with `sims/ro_model.py`, `tools/make_ro.py`, `tests/test_ro.py` and `docs/rooms/rule-order.md`. It is all text, thirteen lines six rows apart, each built in the room's variables and drawn a half at a time. Its text is in its own slice: the kit's `DrawStr` reads a room's slice as well as it reads zero page.
+- **Detection Dial** is `src/rooms/dd.inc`, with `sims/dd_model.py`, `tools/make_dd.py`, `tests/test_dd.py` and `docs/rooms/detection-dial.md`. The model runs the toy's own dice and gets its published numbers; the ROM holds what the room needs of them. The console divides for itself, a bit at a time.
+- **The Cipher Bureau** is `src/rooms/cb.inc`, with `sims/cb_model.py`, `tools/make_cb.py`, `tests/test_cb.py` and `docs/rooms/cipher-bureau.md`. Exhibit 02 of the toy's six. Its work after a scramble is a little state machine of short units: shuffle, count, pick, clear.
 - `kit/` is a copy of the lab kit. **Do not edit it here.** The game's picture needed no change to it; its sound needed one, made in the kit's repository.
 - `docs/01-plan.md` is the plan and `docs/decisions.md` what is settled.
 - `index.html` is the landing page, with its pictures in `assets/`. `play/` is the browser player and `downloads/` the ROM it plays: run `make release` after a build that should be published. GitHub Pages serves `main`, so a push publishes.
@@ -27,7 +29,7 @@ In this folder:
 
 ## Michael has not yet
 
-- **Played Crack Time or Rule Order.** Both were built on 2026-11-29 when he said "Let add more rooms". Each spec ends with the choices made in building it.
+- **Played Crack Time, Rule Order, Detection Dial or the Cipher Bureau.** The first two were built on 2026-11-29 when he said "Let add more rooms", the last two when he dropped the rest. Each spec ends with the choices made in building it.
 - **Said what he thinks of Defence in Depth.** He has started playing level 1 in the browser. Decision 7 in `docs/decisions.md` lists what was chosen while building it, for him to say yes or no to.
 - **Heard the sound.** Decision 8. It was built the same day, after he asked whether it was worth adding.
 - Said how a level should be chosen. He asked how to change the level: there is no way yet, because there is one level.
@@ -54,7 +56,7 @@ When the cartridge and the model disagree, the test says at which step, and the 
 
 ## Next tasks, suggested
 
-1. **Michael plays the three rooms**, and the choices listed in decision 7 and at the end of the two new specs are settled.
+1. **Michael plays the five rooms**, and the choices listed in decision 7 and at the end of each new spec are settled.
 2. **Level 2**, the budget. In the model first: a cost for each control, $400k to spend, seeking funding. The controls' lines of text already come from the model, so the cost goes on them there. The room has 4 bytes of memory left: put a gap's place and its control in one byte to get 14 back.
 3. **Level 3**, cut down, last.
 4. A look in Stella or Gopher2600, and on a console. The kit's own tests run Gopher2600: `kit/tests/3e/gopher_run.py`.
@@ -63,7 +65,8 @@ When the cartridge and the model disagree, the test says at which step, and the 
 
 - **The kit is shared.** Hands-on AI Lab is being worked on in another session at the same time. A change to the kit is made in `../atari-lab-kit`: pull, change one thing, `make test` there, commit, add a line to its `CHANGES.md`, then copy it in here with `python3 ../atari-lab-kit/tools/vendor.py .`. `make test` here fails if `kit/` was edited in place.
 - **Sound** is the room's own: `DidSound` in `src/rooms/did.inc` writes the sound registers every frame. The kit only makes a new room quiet. The fixed slice has 358 bytes free.
-- **The data slice is full**: 17 bytes free. Help pages must be in it, because the kit's `HelpStep` reads only that slice. Crack Time's lines of text are there too, and could move to its own slice as Rule Order's are, which would free about 440 bytes. Otherwise the next help page needs a change to the kit.
+- **The data slice is nearly full**: 107 bytes free. Help pages must be in it, because the kit's `HelpStep` reads only that slice, and a page is 175 bytes. Every room's own text is now in its own slice. Defence in Depth's text is the last big thing in the data slice; moving it would free about 1,000 bytes, but it is drawn through `DataStr` and its slice is full.
+- **The menu has two pages** since the fifth room: Defence in Depth, Crack Time, Rule Order and Detection Dial, then the Cipher Bureau.
 - **Crack Time's speeds are measured, and move.** A pass either fits before the picture or does not, so a few cycles added to the room's work can change guesses a second by a fifth. `tests/test_ct.py` fails when they drift 10% from `SHORT` and `RATE` in the model; put the measured numbers there, which it prints, and the estimates on screen follow.
 - **A room has 86 bytes of memory** and a 2K slice. Defence in Depth's text is in the data slice, drawn through `DataStr` in `src/cart_fixed.inc`, and its rules are in a second slice, called through `DidFar` there. Both are patterns the next room can use.
 - **A room with a kernel of its own cannot show a help page in the same room**: the kit's picture is not drawn. So Defence in Depth is two rooms, and its help page sets `nextroom`.

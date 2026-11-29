@@ -4,18 +4,20 @@ Security ideas you can play with, on an Atari 2600. A sibling of [Hands-on AI La
 
 **Play it in a browser: [hands-on-security.retroverse.studio](https://hands-on-security.retroverse.studio/)**
 
-**Status, 2026-11-29: three rooms.** Each passes its test. They have been seen in emulators and not yet on a console.
+**Status, 2026-11-29: five rooms.** Each passes its test. They have been seen in emulators and not yet on a console.
 
 - **Defence in Depth**: three walls with gaps, 16 controls to plug them with, an attacker, a detection clock, and sound. Level 1 of three.
 - **Crack Time**: choose a word and how the site keeps it, and the console itself tries every word until it finds yours.
 - **Rule Order**: six firewall rules in a list. Carry one up or down and see which traffic gets through, and which rules nothing reaches.
+- **Detection Dial**: ten thousand events, three of them an attack. Choose the score that makes an alert, and see how many people it takes to read them.
+- **The Cipher Bureau**: swap every letter for another, 403 septillion ways, and watch the letter counts give it away anyway.
 
 ## Read these
 
 1. `docs/HANDOVER.md`: where things stand and where to start.
 2. `docs/00-original-concept.md`: the idea, in Michael's words.
 3. `docs/01-plan.md`: the plan. Which of Michael's [Security Toys](https://securitytoys.borck.education/) become rooms.
-4. `docs/rooms/`: a specification for each room. `defence-in-depth.md` is a game in three levels, the first built. `crack-time.md` and `rule-order.md` are whole.
+4. `docs/rooms/`: a specification for each room. `defence-in-depth.md` is a game in three levels, the first built. The other four are whole.
 5. `kit/KIT.md`: the lab kit's manual. What a room is and how it is tested.
 6. `docs/decisions.md`: what is settled and what is open.
 
@@ -40,7 +42,7 @@ To play your own build in a browser: `make release`, then `python3 -m http.serve
 | `src/main.asm` | The cartridge: its slices, its rooms and their variables |
 | `src/rooms/` | One file per room |
 | `sims/` | The rooms' Python models: the answer keys the tests mark the cartridge against. Not the game |
-| `tools/` | `make_did.py`, `make_ct.py` and `make_ro.py` write each room's text and tables into the ROM from its model. `make_scene.py` draws the painting at the top of the landing page |
+| `tools/` | `make_did.py`, `make_ct.py`, `make_ro.py`, `make_dd.py` and `make_cb.py` write each room's text and tables into the ROM from its model. `make_scene.py` draws the painting at the top of the landing page |
 | `tests/` | The checks |
 | `index.html`, `assets/` | The landing page and its pictures. The screenshots in `assets/` are the cartridge's own |
 | `play/`, `downloads/` | The browser player, and the ROM it plays. `make release` copies a new build there |

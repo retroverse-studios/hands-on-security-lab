@@ -83,9 +83,19 @@ Crack Time and Rule Order were built, the two the plan rated highest after Defen
 - **Rule Order: text and one dot.** The toy's six rules, five kinds of traffic and starting order, exactly. A rule nothing reaches has a dash for its number. Fire held carries a rule. `rooms/rule-order.md`.
 - Neither has sound.
 
+## 11. Drop EXIF Drop and Address Spoofing, and probably Query Builder
+
+**Status:** Accepted, 2026-11-29. Michael: "Drop EXIF and Address Spoofing, probably drop query builder".
+
+That left Detection Dial and the Cipher Bureau, and both were built the same day. With them the cartridge has every toy it is meant to have: five rooms.
+
+- **Detection Dial: the toy's numbers, exactly.** The model runs the toy's own dice. The attacks have no names, and the verdict sentence is left out. `rooms/detection-dial.md`.
+- **The Cipher Bureau: exhibit 02 of six.** The one the toy's own specification names as its moment. It breaks "a huge keyspace is security", not the toy's headline "hashing is encryption". `rooms/cipher-bureau.md`.
+- Neither has sound.
+
 ## Not yet decided
 
 - Decision 7's list, and decision 4's levels 2 and 3.
 - How a level is chosen. The kit's menu holds four rooms.
-- Which rooms follow. `01-plan.md` proposes the Cipher Bureau, then Detection Dial.
+- Whether Query Builder is dropped for good. Michael: "probably".
 - A card for it on retroverse.studio. Decision 9.
