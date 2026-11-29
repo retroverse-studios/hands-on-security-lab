@@ -2,9 +2,10 @@
 
     python3 tests/test_scaffold.py        (after make)
 
-The menu and its three rooms, the way into Defence in Depth's help page,
-into the game, and back with SELECT. Each room is checked by a test of its
-own: tests/test_did.py, test_ct.py and test_ro.py.
+The menu and the first of its two pages, the way into Defence in Depth's
+help page, into the game, and back with SELECT. Each room is checked by a
+test of its own: tests/test_did.py, test_ct.py, test_ro.py, test_dd.py and
+test_cb.py, which also looks at the menu's second page.
 """
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,8 +21,8 @@ def main():
     r = []
     lab.frames(40)
     r.append((lab.text(0, G) == " HANDS-ON SECURITY LAB  ", f"the menu's title: {lab.text(0, G)!r}"))
-    rooms = [lab.text(row, G).rstrip() for row in (24, 32, 40)]
-    r.append((rooms == ["> DEFENCE IN DEPTH", "  CRACK TIME", "  RULE ORDER"], f"three rooms on it: {rooms}"))
+    rooms = [lab.text(row, G).rstrip() for row in (24, 32, 40, 48)]
+    r.append((rooms == ["> DEFENCE IN DEPTH", "  CRACK TIME", "  RULE ORDER", "  DETECTION DIAL"], f"four rooms on its first page: {rooms}"))
     lab.press(fire=True)
     lab.frames(40)
     r.append((lab.z("room") == 1 and lab.text(0, G) == "    DEFENCE IN DEPTH    " and lab.text(64, G).startswith("FIRE UP TOP"),

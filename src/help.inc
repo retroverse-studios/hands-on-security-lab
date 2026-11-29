@@ -1,7 +1,7 @@
 ; Help pages, in the data slice. The kit's HelpStep draws them. A page is
 ; seven picture rows (where each line goes), then seven lines of 24 characters.
-HelpLo  .byte <HelpDid, <HelpCt, <HelpRo
-HelpHi  .byte >HelpDid, >HelpCt, >HelpRo
+HelpLo  .byte <HelpDid, <HelpCt, <HelpRo, <HelpDd, <HelpCb
+HelpHi  .byte >HelpDid, >HelpCt, >HelpRo, >HelpDd, >HelpCb
 
 HelpDid
         .byte 0, 16, 24, 32, 48, 56, 64
@@ -32,3 +32,23 @@ HelpRo
         .byte "UP, DOWN: PICK A RULE.  "
         .byte "HOLD FIRE AND PUSH UP OR"
         .byte "DOWN: MOVE THAT RULE.   "
+
+HelpDd
+        .byte 0, 16, 24, 32, 48, 56, 64
+        .byte "     DETECTION DIAL     "
+        .byte "10,000 EVENTS TODAY.    "
+        .byte "THREE ARE AN ATTACK.    "
+        .byte "WHICH WILL YOU READ?    "
+        .byte "LEFT, RIGHT: THE SCORE. "
+        .byte "UP, DOWN: THE DETECTOR. "
+        .byte "FIRE: THREE TO TRY.     "
+
+HelpCb
+        .byte 0, 16, 24, 32, 48, 56, 64
+        .byte "   THE CIPHER BUREAU    "
+        .byte "EVERY LETTER IS SWAPPED "
+        .byte "FOR ANOTHER. THERE ARE  "
+        .byte "403 SEPTILLION WAYS.    "
+        .byte "FIRE: SCRAMBLE IT AGAIN."
+        .byte "WATCH THE BARS. THEY ARE"
+        .byte "THE LETTERS, COUNTED.   "

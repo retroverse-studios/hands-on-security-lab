@@ -80,7 +80,7 @@ CtWork  ldx CST
         jmp .live
 .bar    lda CPOST               ; then the bar's post, a dot a unit
         beq .bar2
-        TIME_LEFT 4
+        TIME_LEFT 5
         bcc .out
         dec CPOST
         lda CPOST
@@ -92,7 +92,7 @@ CtWork  ldx CST
         jmp .bar
 .bar2   lda CBARQ               ; and the bar
         beq .hash
-        TIME_LEFT 8
+        TIME_LEFT 9
         bcc .out3
         jsr CtBar
         jmp .bar2
@@ -379,8 +379,8 @@ CtBump  inc 0,x
 .ok     rts
 
 ; ================================================================ the text
-; A piece is a row, a column, a length and where its characters are: in the
-; data slice, or in the room's variables. Pieces 0 to 11 are fixed and are
+; A piece is a row, a column, a length and where its characters are: in this
+; slice, at the end of this file, or in the room's variables. Pieces 0 to 11 are fixed and are
 ; drawn once. The rest change, and each has a bit in CDIRTY.
 CTP     = CtRec+24*CT_R_SITE
 CtPRow  .byte 0, 0, 8, 8, 16, 24, 32, 32, 40, 40, KN_ROW, KN_ROW
@@ -409,7 +409,7 @@ CtPut   lda CtPRow,x
         sta tcol
         lda CtPLen,x
         sta tlen
-        jmp DataStr
+        jmp DrawStr
 
 ; CtLive: draw the first piece that is waiting, and take its bit away.
         SUBROUTINE
@@ -735,3 +735,5 @@ CtHex   ldx #3
         rts
 
 CtDigit .byte "0123456789ABCDEF"
+
+        include "ct_text.inc"   ; the room's lines of text, from tools/make_ct.py

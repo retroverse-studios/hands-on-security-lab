@@ -3,8 +3,8 @@
 
     python3 tools/make_ct.py build/gen/ct_text.inc build/gen/ct_tab.inc
 
-ct_text.inc goes in the data slice: the room's lines of 24 characters.
-ct_tab.inc goes in the room's slice: where each line is, the rounds for
+Both go in the room's slice. ct_text.inc: the room's lines of 24 characters.
+ct_tab.inc: where each line is, the rounds for
 each way of keeping a word, and the guesses to a column of the bar.
 """
 import os, sys

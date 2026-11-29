@@ -15,17 +15,23 @@ SL_DID          = 3             ; Defence in Depth: what the kit calls, and its 
 SL_DID2         = 4             ; and its rules
 SL_CT           = 5             ; Crack Time
 SL_RO           = 6             ; Rule Order
+SL_DD           = 7             ; Detection Dial
+SL_CB           = 8             ; The Cipher Bureau
 
         include "kit_defs.inc"
 
-NITEMS          = 3             ; rooms on the menu: four to a page
+NITEMS          = 5             ; rooms on the menu: four to a page
 ROOM_DID        = 1             ; room numbers: the order of the tables in cart_rooms.inc
 ROOM_DIDGAME    = 2             ; Defence in Depth is two rooms: its help page, then the game
 ROOM_CT         = 3
 ROOM_RO         = 4
+ROOM_DD         = 5
+ROOM_CB         = 6
 HELP_DID        = 0             ; help page numbers: the order in help.inc
 HELP_CT         = 1
 HELP_RO         = 2
+HELP_DD         = 3
+HELP_CB         = 4
 
 ; Each room's variables, laid over one another from ROOMZP. Only one room
 ; runs at a time. Each block must end by $F4, to leave the stack 12 bytes.
@@ -41,8 +47,14 @@ CTZP_END
         org ROOMZP
         include "rooms/ro_zp.inc"
 ROZP_END
-        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Defence in Depth to", DIDZP_END-1, "- Crack Time to", CTZP_END-1, "- Rule Order to", ROZP_END-1
-        IF MENUZP_END > $F4 || DIDZP_END > $F4 || CTZP_END > $F4 || ROZP_END > $F4
+        org ROOMZP
+        include "rooms/dd_zp.inc"
+DDZP_END
+        org ROOMZP
+        include "rooms/cb_zp.inc"
+CBZP_END
+        ECHO "zero page: shared $80 to", ROOMZP-1, "- menu to", MENUZP_END-1, "- Defence in Depth to", DIDZP_END-1, "- Crack Time to", CTZP_END-1, "- Rule Order to", ROZP_END-1, "- Detection Dial to", DDZP_END-1, "- the Cipher Bureau to", CBZP_END-1
+        IF MENUZP_END > $F4 || DIDZP_END > $F4 || CTZP_END > $F4 || ROZP_END > $F4 || DDZP_END > $F4 || CBZP_END > $F4
             ECHO "a room's variables leave under 12 bytes for the stack"
             ERR
         ENDIF
@@ -62,7 +74,6 @@ ZPEND   = DIDZP_END             ; the deepest block, for the tests' stack check
         rorg $F000
         include "help.inc"
         include "did_text.inc"  ; Defence in Depth's lines of text, from tools/make_did.py
-        include "ct_text.inc"   ; Crack Time's, from tools/make_ct.py
         ECHO "slice 2, data:", [$F800 - *]d, "bytes free"
 
         org SL_DID * $800
@@ -85,9 +96,19 @@ ZPEND   = DIDZP_END             ; the deepest block, for the tests' stack check
         include "rooms/ro.inc"
         ECHO "slice 6, Rule Order:", [$F800 - *]d, "bytes free"
 
-; The empty slices, up to the fixed one.
-        org 7 * $800
+        org SL_DD * $800
         rorg $F000
-        ds (SLICES - 8) * $800, $FF
+        include "rooms/dd.inc"
+        ECHO "slice 7, Detection Dial:", [$F800 - *]d, "bytes free"
+
+        org SL_CB * $800
+        rorg $F000
+        include "rooms/cb.inc"
+        ECHO "slice 8, the Cipher Bureau:", [$F800 - *]d, "bytes free"
+
+; The empty slices, up to the fixed one.
+        org 9 * $800
+        rorg $F000
+        ds (SLICES - 10) * $800, $FF
 
         include "kit_fixed.inc"
