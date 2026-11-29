@@ -9,4 +9,4 @@ An Atari 2600 cartridge of security ideas you can play with, built on the lab ki
 - Every room: a Python model in `sims/` first, then the 6507 code in measured units of work, then a test that compares the two exactly, then a spec in `docs/rooms/`.
 - `make` builds, `make test` checks, `make run ARGS="..."` runs frame by frame with a profiler.
 - Record decisions in `docs/decisions.md` in Michael's words, and where claims come from in `docs/sources.md`.
-- Nothing here is on GitHub. Ask before publishing.
+- This repository is private on GitHub (`retroverse-studios/hands-on-security-lab`). Commit freely; ask before pushing, making it public or putting up a site.

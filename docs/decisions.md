@@ -32,5 +32,4 @@ The framework is `../atari-lab-kit`. This cartridge keeps a copy in `kit/`. A ch
 
 - The details of Defence in Depth: `rooms/defence-in-depth.md`, "Still to decide".
 - Which rooms follow, and in what order. `01-plan.md` proposes Crack Time, the Cipher Bureau, Rule Order.
-- Whether and when this goes on GitHub, and a landing page. Hands-on AI Lab is at `retroverse-studios/hands-on-ai-lab` and hands-on-ai.retroverse.studio.
-- Whether the lab kit goes on GitHub.
+- When this repository goes public, and a landing page. It is on GitHub, private, since 2026-11-29; the lab kit is public. Hands-on AI Lab is at `retroverse-studios/hands-on-ai-lab` and hands-on-ai.retroverse.studio.

@@ -4,13 +4,13 @@ Written 2026-11-29 at the end of the session that built Hands-on AI Lab and lift
 
 ## What exists
 
-Three folders side by side in `/Volumes/Crucial X9/Projects/retroverse/`:
+Three folders side by side:
 
 | Folder | What | State |
 |---|---|---|
-| `atari-lab-kit` | The framework: the frame, the 96 by 80 picture, text, cursor, menu, multiply, a cycle-exact 6507, test tools. Its manual is `KIT.md` | A local git repository, committed. Not on GitHub |
+| `atari-lab-kit` | The framework: the frame, the 96 by 80 picture, text, cursor, menu, multiply, a cycle-exact 6507, test tools. Its manual is `KIT.md` | On GitHub as `retroverse-studios/atari-lab-kit`, public |
 | `ai-on-the-2600` | Hands-on AI Lab: four rooms, live at hands-on-ai.retroverse.studio | On GitHub as `retroverse-studios/hands-on-ai-lab` |
-| `hands-on-security-lab` | **This one.** A scaffold: a menu with one room, Defence in Depth, which is a help page and nothing more | A local git repository, committed. Not on GitHub |
+| `hands-on-security-lab` | **This one.** A scaffold: a menu with one room, Defence in Depth, which is a help page and nothing more | On GitHub as `retroverse-studios/hands-on-security-lab`, **private** for now |
 
 In this folder:
 
@@ -54,7 +54,7 @@ When the cartridge and the model disagree, the test says at which step, and the 
 - **The menu holds four rooms** until the kit's menu has pages.
 - **Michael's rules for these cartridges**: no ARM or other processor in the cartridge; any bank switching is fine; paddles, SaveKey and AtariVox are welcome later. He owns an UnoCart, a PlusCart and a Harmony and can test on a real console. The 3E format has not yet been tried on them: `kit/tests/3e/HARDWARE.md`.
 - **Record as you go**, as the AI lab does: `docs/decisions.md` for what Michael decides, in his words; `docs/sources.md` for where each claim comes from and whether it was measured, read or remembered.
-- **Nothing here is on GitHub.** Ask Michael before publishing. The AI lab's repository and site were set up at his word.
+- **This repository is private on GitHub.** Ask Michael before making it public or putting up a site. The AI lab's repository and site were set up at his word.
 
 ## Not checked
 

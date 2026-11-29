@@ -13,7 +13,7 @@ Where each claim in this folder comes from, and how it was read.
 
 | Claim | How it was read |
 |---|---|
-| Defence in Depth's rules: the three levels, the 16 controls with their costs and C, I, A values, 14 gaps, the attacker's path, the detection time of 1.0 to 3.8 seconds, the 9% chance a probed control fails, the funding odds, level 3's threats and costs | `/Volumes/Crucial X9/Projects/security/security-toys/defence-in-depth/SPECIFICATION.md`, read 2026-11-29. The toy itself was not played |
+| Defence in Depth's rules: the three levels, the 16 controls with their costs and C, I, A values, 14 gaps, the attacker's path, the detection time of 1.0 to 3.8 seconds, the 9% chance a probed control fails, the funding odds, level 3's threats and costs | [`defence-in-depth/SPECIFICATION.md`](https://github.com/michael-borck/security-toys/blob/main/defence-in-depth/SPECIFICATION.md) in the security-toys repository, read 2026-11-29. The toy itself was not played |
 | What the other Security Toys teach | That repository's `README.md`, and the first section of `crack-time/SPEC.md` and `rule-order/SPEC.md`, read the same day |
 
 ## 3. Guesses

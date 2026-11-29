@@ -1,6 +1,6 @@
 # Defence in Depth: design
 
-**Status, 2026-11-29:** a design, not yet a specification. Nothing is built but a help page. The toy it comes from is fully specified in `/Volumes/Crucial X9/Projects/security/security-toys/defence-in-depth/SPECIFICATION.md`; read that first. This page says how it becomes a 2600 game and what is still to decide.
+**Status, 2026-11-29:** a design, not yet a specification. Nothing is built but a help page. The toy it comes from is fully specified in [`defence-in-depth/SPECIFICATION.md`](https://github.com/michael-borck/security-toys/blob/main/defence-in-depth/SPECIFICATION.md) in the security-toys repository; read that first. This page says how it becomes a 2600 game and what is still to decide.
 
 ## The one thing it teaches
 

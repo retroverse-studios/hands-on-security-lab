@@ -4,7 +4,7 @@
 
 ## What it is
 
-A second lab cartridge for the Atari 2600, sibling to Hands-on AI Lab. Each room is one idea about security that you can play with, taken from Michael Borck's Security Toys (`/Volumes/Crucial X9/Projects/security/security-toys`, securitytoys.borck.education): web pages that each break one misconception lecture slides fail to break.
+A second lab cartridge for the Atari 2600, sibling to Hands-on AI Lab. Each room is one idea about security that you can play with, taken from Michael Borck's Security Toys (the [security-toys](https://github.com/michael-borck/security-toys) repository, securitytoys.borck.education): web pages that each break one misconception lecture slides fail to break.
 
 No processor in the cartridge. The console's 6507 does every sum. It is built on the lab kit (`kit/`, from `../atari-lab-kit`), which Hands-on AI Lab shares.
 
