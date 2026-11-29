@@ -47,5 +47,5 @@ Changes to the kit are made in `../atari-lab-kit`, not in `kit/`: `KIT.md`, "Cha
 
 1. **Defence in Depth, level 1.** Done: `rooms/defence-in-depth.md`. Michael has not yet played it.
 2. Levels 2 and 3. Level 2 first: a budget, costs on the controls' lines, a way to seek funding.
-3. A landing page and a place to play it. Done 2026-11-29 at Michael's word: https://retroverse-studios.github.io/hands-on-security-lab/. It has no address under retroverse.studio yet, and no card on the studio's site.
+3. A landing page and a place to play it. Done 2026-11-29 at Michael's word: https://hands-on-security.retroverse.studio/. It has no card on the studio's site yet.
 4. Crack Time, then the Cipher Bureau, then Rule Order.

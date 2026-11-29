@@ -63,14 +63,14 @@ The kit was changed for it, by the kit's own rules: it now sets both volumes to 
 
 **Status:** Accepted, 2026-11-29. Michael, his typing tidied: "Please make it public and add an over the top landing page, make it look better than it is, because it is on an Atari, and yet nothing is flash on an Atari."
 
-Done the same day. The repository is public, and GitHub Pages serves `main` at https://retroverse-studios.github.io/hands-on-security-lab/.
+Done the same day. The repository is public, and GitHub Pages serves `main` at https://hands-on-security.retroverse.studio/.
 
 How the page was built, for him to say yes or no to:
 
 - **The top is box art.** A fortress of three walls in the cartridge's colours, a vault, a beam, a sunset, all drawn in SVG by `tools/make_scene.py`. The attacker is a blazing cube. A line in the corner says "Artist's impression" and shows the attacker at its real size.
 - **Everything under it is the cartridge.** A television showing six real screenshots, the numbers from the room's specification as bars, the player, the rooms.
 - **Every claim is true, the loud ones too.** The page says level 1 of 3, one room of six, and that nobody has run it on a real console.
-- **No address of its own yet.** `hands-on-security.retroverse.studio` needs a DNS record, as `hands-on-ai` has, and then a `CNAME` file here.
+- **Its address is hands-on-security.retroverse.studio.** Michael added the DNS record the same day, and the `CNAME` file here names it.
 - **No card on retroverse.studio yet.** That is the studio site's repository.
 
 ## Not yet decided
@@ -78,4 +78,4 @@ How the page was built, for him to say yes or no to:
 - Decision 7's list, and decision 4's levels 2 and 3.
 - How a level is chosen. The kit's menu holds four rooms.
 - Which rooms follow, and in what order. `01-plan.md` proposes Crack Time, the Cipher Bureau, Rule Order.
-- The site's address, and a card for it on retroverse.studio. Decision 9.
+- A card for it on retroverse.studio. Decision 9.

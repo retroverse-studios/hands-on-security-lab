@@ -2,7 +2,7 @@
 
 Security ideas you can play with, on an Atari 2600. A sibling of [Hands-on AI Lab](https://hands-on-ai.retroverse.studio/), built on the same lab kit. No processor in the cartridge: the console's own 6507 does every sum.
 
-**Play it in a browser: [retroverse-studios.github.io/hands-on-security-lab](https://retroverse-studios.github.io/hands-on-security-lab/)**
+**Play it in a browser: [hands-on-security.retroverse.studio](https://hands-on-security.retroverse.studio/)**
 
 **Status, 2026-11-29: one room, at its first level.** Defence in Depth: three walls with gaps, 16 controls to plug them with, an attacker, a detection clock, and sound. Level 1 of three is built and passes its test. It has been seen in an emulator and not yet on a console.
 

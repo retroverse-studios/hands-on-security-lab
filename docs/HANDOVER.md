@@ -10,7 +10,7 @@ Three folders side by side in `/Volumes/Crucial X9/Projects/retroverse/`:
 |---|---|---|
 | `atari-lab-kit` | The framework: the frame, the 96 by 80 picture, text, cursor, menu, multiply, a cycle-exact 6507, test tools. Its manual is `KIT.md` | On GitHub, public, as `retroverse-studios/atari-lab-kit` |
 | `ai-on-the-2600` | Hands-on AI Lab: four rooms, live at hands-on-ai.retroverse.studio | On GitHub as `retroverse-studios/hands-on-ai-lab` |
-| `hands-on-security-lab` | **This one.** A menu with one room, Defence in Depth, playable at its first level of three | On GitHub, public since 2026-11-29, as `retroverse-studios/hands-on-security-lab`. Its site is https://retroverse-studios.github.io/hands-on-security-lab/ |
+| `hands-on-security-lab` | **This one.** A menu with one room, Defence in Depth, playable at its first level of three | On GitHub, public since 2026-11-29, as `retroverse-studios/hands-on-security-lab`. Its site is https://hands-on-security.retroverse.studio/ |
 
 In this folder:
 
@@ -66,7 +66,7 @@ When the cartridge and the model disagree, the test says at which step, and the 
 - **The kit's menu has pages** since kit d04bb16, so more than four rooms fit.
 - **Michael's rules for these cartridges**: no ARM or other processor in the cartridge; any bank switching is fine; paddles, SaveKey and AtariVox are welcome later. He owns an UnoCart, a PlusCart and a Harmony and can test on a real console. The 3E format has not yet been tried on them: `kit/tests/3e/HARDWARE.md`.
 - **Record as you go**, as the AI lab does: `docs/decisions.md` for what Michael decides, in his words; `docs/sources.md` for where each claim comes from and whether it was measured, read or remembered.
-- **This repository is public, and a push to `main` changes the site.** Michael asked for both on 2026-11-29: decision 9. Ask before pushing. The site has no address of its own yet: `hands-on-security.retroverse.studio` needs a DNS record only Michael can add, and then a `CNAME` file here, as the AI lab has.
+- **This repository is public, and a push to `main` changes the site.** Michael asked for both on 2026-11-29: decision 9. Ask before pushing. The address is the `CNAME` file; Michael added its DNS record on 2026-11-29.
 - **The landing page is over the top on purpose and every claim on it is true.** The painting is grander than the cartridge; the words under it say what is built and what is not. Keep both halves of that when the page changes.
 
 ## Not checked
