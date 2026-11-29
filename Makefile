@@ -8,8 +8,8 @@ ROM      := build/$(NAME).bin
 GEN      := build/gen
 DASM_INC := $(shell dirname $$(dirname $$(readlink -f $$(which dasm))))/machines/atari2600
 PY       := python3
-SRC      := $(wildcard src/*.asm src/*.inc src/rooms/*.inc $(KIT)/src/*.inc)
-TABLES   := $(GEN)/font.inc $(GEN)/dither.inc $(GEN)/squares.inc
+SRC      := $(wildcard src/*.asm src/*.inc src/rooms/*.inc $(KIT)/src/*.inc) $(GEN)/did_text.inc
+TABLES   := $(GEN)/font.inc $(GEN)/dither.inc $(GEN)/squares.inc $(GEN)/did_text.inc
 
 all: $(ROM)
 
@@ -24,6 +24,11 @@ $(GEN)/squares.inc: $(KIT)/tools/make_squares.py
 	@mkdir -p $(GEN)
 	$(PY) $(KIT)/tools/make_squares.py $@
 
+# Defence in Depth's text and tables, from its model: one place for the controls.
+$(GEN)/did_text.inc: tools/make_did.py sims/did_model.py
+	@mkdir -p $(GEN)
+	$(PY) tools/make_did.py $(GEN)/did_text.inc $(GEN)/did_tab.inc $(GEN)/did_pic.inc
+
 # The ROM must be exactly 128K: 64 slices of 2K.
 $(ROM): $(SRC) $(TABLES)
 	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/$(NAME).lst -sbuild/$(NAME).sym
@@ -33,6 +38,8 @@ $(ROM): $(SRC) $(TABLES)
 test: $(ROM)
 	$(PY) $(KIT)/tools/vendor.py --check .
 	$(PY) tests/test_scaffold.py
+	$(PY) sims/did_model.py
+	$(PY) tests/test_did.py
 
 release: $(ROM)
 	@mkdir -p downloads
@@ -40,7 +47,7 @@ release: $(ROM)
 
 # Frame by frame in the 6507 model, with the longest time of each watched routine:
 #   make run ARGS="--frames 300 fire@60 fire@120"
-WATCH := MenuLine@0,DidWork@3,DrawStr,HelpStep,Plot,ClearCol,SetCursor
+WATCH := MenuLine@0,DidWork@3,DidPlace@3,DidStart@4,DidInput@4,DidStep@4,DidThink@4,DidWalls@4,DidSums@4,DataStr,DrawStr,HelpStep
 run: $(ROM)
 	$(PY) $(KIT)/tools/run_rom.py $(ROM) build/$(NAME).sym --watch $(WATCH) $(ARGS)
 

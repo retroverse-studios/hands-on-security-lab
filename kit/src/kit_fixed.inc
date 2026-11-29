@@ -78,6 +78,9 @@ Frame   lda #2
         sta nextroom
         lda #CLEAR_UNITS+1
         sta clearing
+        lda #0                  ; and quiet: a room's last note must not hang on
+        sta AUDV0
+        sta AUDV1
 .work   lda #0                  ; the room's work, picture-off part 1
         jsr Work
         lda #RAM_PIC            ; the picture's RAM in the window for the kernel

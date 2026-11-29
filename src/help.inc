@@ -4,11 +4,11 @@ HelpLo  .byte <HelpDid
 HelpHi  .byte >HelpDid
 
 HelpDid
-        .byte 0, 16, 24, 32, 48, 56, 72
+        .byte 0, 16, 24, 32, 48, 56, 64
         .byte "    DEFENCE IN DEPTH    "
-        .byte "EVERY LAYER HAS HOLES   "
-        .byte "PLUG THEM SO THEY NEVER "
-        .byte "LINE UP                 "
-        .byte "YOU CANNOT STOP THEM    "
-        .byte "YOU CAN SLOW THEM DOWN  "
-        .byte "FIRE TO START           "
+        .byte "EVERY WALL HAS GAPS. YOU"
+        .byte "CANNOT STOP AN ATTACKER."
+        .byte "YOU CAN SLOW THEM DOWN. "
+        .byte "STICK DOWN: PICK A GAP. "
+        .byte "FIRE: PLUG IT, OR UNPLUG"
+        .byte "FIRE UP TOP: THE ATTACK."

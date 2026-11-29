@@ -4,11 +4,13 @@
 ; Work:  called twice a frame while the picture is off, with A = 0 the first
 ;        time (the controls are fresh) and 1 the second.
 ; Kern:  0 for the kit's 96 by 80 picture, or the room's own kernel
-;        (kit/KIT.md, "A kernel of your own"). Defence in Depth will want one.
-RoomSlice  .byte SL_MENU, SL_DID
-RoomInitLo .byte <(MenuInit-1), <(DidInit-1)
-RoomInitHi .byte >(MenuInit-1), >(DidInit-1)
-RoomWorkLo .byte <(MenuWork-1), <(DidWork-1)
-RoomWorkHi .byte >(MenuWork-1), >(DidWork-1)
-RoomKernLo .byte 0, 0
-RoomKernHi .byte 0, 0
+;        (kit/KIT.md, "A kernel of your own").
+; Defence in Depth is two rooms: its help page, in the kit's picture, and
+; the game, which draws its own. Only the first is on the menu.
+RoomSlice  .byte SL_MENU, SL_DID, SL_DID
+RoomInitLo .byte <(MenuInit-1), <(DidHelpInit-1), <(DidInit-1)
+RoomInitHi .byte >(MenuInit-1), >(DidHelpInit-1), >(DidInit-1)
+RoomWorkLo .byte <(MenuWork-1), <(DidHelpWork-1), <(DidWork-1)
+RoomWorkHi .byte >(MenuWork-1), >(DidHelpWork-1), >(DidWork-1)
+RoomKernLo .byte 0, 0, <(DidKernel-1)
+RoomKernHi .byte 0, 0, >(DidKernel-1)

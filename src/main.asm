@@ -11,12 +11,14 @@ SLICES          = 64            ; 128K. Each slice is 2K; the last is the kit's 
 SL_MENU         = 0             ; the menu, room 0
 SL_SQUARES      = 1             ; the multiply's tables: the kit needs this slice
 SL_DATA         = 2             ; help pages: the kit reads them from this slice
-SL_DID          = 3             ; Defence in Depth
+SL_DID          = 3             ; Defence in Depth: what the kit calls, and its kernel
+SL_DID2         = 4             ; and its rules
 
         include "kit_defs.inc"
 
 NITEMS          = 1             ; rooms on the menu, 1 to 4
 ROOM_DID        = 1             ; room numbers: the order of the tables in cart_rooms.inc
+ROOM_DIDGAME    = 2             ; Defence in Depth is two rooms: its help page, then the game
 HELP_DID        = 0             ; help page numbers: the order in help.inc
 
 ; Each room's variables, laid over one another from ROOMZP. Only one room
@@ -47,6 +49,7 @@ ZPEND   = DIDZP_END             ; the deepest block, for the tests' stack check
         org SL_DATA * $800
         rorg $F000
         include "help.inc"
+        include "did_text.inc"  ; Defence in Depth's lines of text, from tools/make_did.py
         ECHO "slice 2, data:", [$F800 - *]d, "bytes free"
 
         org SL_DID * $800
@@ -54,9 +57,14 @@ ZPEND   = DIDZP_END             ; the deepest block, for the tests' stack check
         include "rooms/did.inc"
         ECHO "slice 3, Defence in Depth:", [$F800 - *]d, "bytes free"
 
-; The empty slices, up to the fixed one.
-        org 4 * $800
+        org SL_DID2 * $800
         rorg $F000
-        ds (SLICES - 5) * $800, $FF
+        include "rooms/did_rules.inc"
+        ECHO "slice 4, its rules:", [$F800 - *]d, "bytes free"
+
+; The empty slices, up to the fixed one.
+        org 5 * $800
+        rorg $F000
+        ds (SLICES - 6) * $800, $FF
 
         include "kit_fixed.inc"

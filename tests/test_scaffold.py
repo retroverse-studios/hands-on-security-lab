@@ -1,11 +1,9 @@
-"""Check the scaffold in the kit's cycle-exact 6507 (kit/tools/vcs.py).
+"""Check the cartridge's frame in the kit's cycle-exact 6507 (kit/tools/vcs.py).
 
     python3 tests/test_scaffold.py        (after make)
 
-The menu, the way into Defence in Depth, its help page, and the way back.
-When the game is written, its test should follow the kit's pattern
-(kit/KIT.md, "Testing"): a Python model in sims/, the room driven by the
-joystick, and its variables and picture compared with the model's.
+The menu, the way into Defence in Depth's help page, into the game, and
+back with SELECT. The game itself is checked by tests/test_did.py.
 """
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,14 +22,19 @@ def main():
     r.append((lab.text(24, G).startswith("> DEFENCE IN DEPTH"), f"one room on it: {lab.text(24, G).rstrip()!r}"))
     lab.press(fire=True)
     lab.frames(40)
-    r.append((lab.z("room") == 1 and lab.text(0, G) == "    DEFENCE IN DEPTH    " and lab.text(72, G).startswith("FIRE TO START"),
-              f"fire opens its help page: {lab.text(0, G).strip()!r} ... {lab.text(72, G).strip()!r}"))
+    r.append((lab.z("room") == 1 and lab.text(0, G) == "    DEFENCE IN DEPTH    " and lab.text(64, G).startswith("FIRE UP TOP"),
+              f"fire opens its help page: {lab.text(0, G).strip()!r} ... {lab.text(64, G).strip()!r}"))
     lab.press(fire=True)
-    lab.frames(20)
-    r.append((lab.z("DST") == 1 and lab.text(64, G) == "THE GAME IS NOT BUILT   ", f"fire again: {lab.text(64, G).rstrip()!r}"))
+    lab.frames(40)
+    r.append((lab.z("room") == 2 and lab.text(64, G) == "FIRE:ATTACK  DOWN:DEFEND", f"fire again, the game: {lab.text(64, G).rstrip()!r}"))
     lab.press(select=True)
     lab.frames(40)
     r.append((lab.z("room") == 0 and lab.text(0, G) == " HANDS-ON SECURITY LAB  ", "SELECT goes back to the menu"))
+    lab.press(fire=True)
+    lab.frames(40)
+    lab.press(select=True)
+    lab.frames(40)
+    r.append((lab.z("room") == 0, "and from the help page too"))
     lab.finish(r)
     report(r)
 
