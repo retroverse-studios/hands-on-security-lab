@@ -1,0 +1,14 @@
+; The rooms, in room-number order: the menu is always room 0.
+; Slice: the 2K slice the room's code is in.
+; Init:  called once when the room is entered, with a clear picture.
+; Work:  called twice a frame while the picture is off, with A = 0 the first
+;        time (the controls are fresh) and 1 the second.
+; Kern:  0 for the kit's 96 by 80 picture, or the room's own kernel
+;        (kit/KIT.md, "A kernel of your own"). Defence in Depth will want one.
+RoomSlice  .byte SL_MENU, SL_DID
+RoomInitLo .byte <(MenuInit-1), <(DidInit-1)
+RoomInitHi .byte >(MenuInit-1), >(DidInit-1)
+RoomWorkLo .byte <(MenuWork-1), <(DidWork-1)
+RoomWorkHi .byte >(MenuWork-1), >(DidWork-1)
+RoomKernLo .byte 0, 0
+RoomKernHi .byte 0, 0
