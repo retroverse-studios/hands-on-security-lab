@@ -73,9 +73,19 @@ How the page was built, for him to say yes or no to:
 - **Its address is hands-on-security.retroverse.studio.** Michael added the DNS record the same day, and the `CNAME` file here names it.
 - **No card on retroverse.studio yet.** That is the studio site's repository.
 
+## 10. Two more rooms: Crack Time and Rule Order
+
+**Status:** Accepted that there be more rooms, 2026-11-29. Michael: "Let add more rooms". Which two, and how each was cut down, are Proposed: he has not seen them.
+
+Crack Time and Rule Order were built, the two the plan rated highest after Defence in Depth that need nothing new from the kit. The Cipher Bureau was left for later: it wants a published hash that is right for the job, and how long one takes on a 6507 has not been measured.
+
+- **Crack Time: the console is the attacker.** The toy's three attacker machines became the one in front of you, at about 230 guesses a second. Words are one to five capital letters. The hash is FNV-1a, a real published one. Keeping a word slowly is that hash 32 times over. `rooms/crack-time.md` lists what was left out.
+- **Rule Order: text and one dot.** The toy's six rules, five kinds of traffic and starting order, exactly. A rule nothing reaches has a dash for its number. Fire held carries a rule. `rooms/rule-order.md`.
+- Neither has sound.
+
 ## Not yet decided
 
 - Decision 7's list, and decision 4's levels 2 and 3.
 - How a level is chosen. The kit's menu holds four rooms.
-- Which rooms follow, and in what order. `01-plan.md` proposes Crack Time, the Cipher Bureau, Rule Order.
+- Which rooms follow. `01-plan.md` proposes the Cipher Bureau, then Detection Dial.
 - A card for it on retroverse.studio. Decision 9.

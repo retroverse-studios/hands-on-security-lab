@@ -24,6 +24,9 @@ Where each claim in this folder comes from, and how it was read.
 | The landing page's numbers: how often each board is contained | `sims/did_model.py`, `checks()`, run 2026-11-29. 400 attacks a board, 2,000 for every gap plugged, of which 1,998 were contained |
 | The landing page's screenshots in `assets/` | Taken 2026-11-29 from `downloads/hands-on-security-lab.bin` with the atari-2600 skill's `check.mjs` (the 6502.ts engine, as the browser player), a script of stick pushes, and `kit/tools/look.py` to lay each pair of frames over each other. One game: eleven gaps plugged, an attack, caught at frame 1239. `breach.png` is fire on a fresh board |
 | That the browser player runs the ROM | `kit/tools/check_page.py`, run 2026-11-29 here: the menu shows in headless Chrome |
+| FNV-1a: its starting value `811C9DC5`, its prime `01000193`, and its answers for the empty string, `a` and `foobar` (`811C9DC5`, `E40C292C`, `BF9CF968`) | Remembered, from Fowler, Noll and Vo's published description and test vectors. Not looked up on 2026-11-29. `sims/ct_model.py` checks the three answers, and the cartridge's hash of CAT is the model's |
+| Crack Time's speeds and its worst cases | Measured 2026-11-29 in the kit's 6507 by `tests/test_ct.py`, which prints them |
+| Rule Order's rules, traffic, starting order and the four orders with their scores | [`rule-order/SPEC.md`](https://github.com/michael-borck/security-toys/blob/main/rule-order/SPEC.md), sections 3 and 4, read 2026-11-29. `sims/ro_model.py` reproduces all four. That 60 of the 720 orders get all five right is the model's own count |
 
 ## 3. Guesses
 

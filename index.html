@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://hands-on-security.retroverse.studio/assets/box.jpg">
 <meta property="og:url" content="https://hands-on-security.retroverse.studio/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Security ideas you can play with, on an Atari 2600. The first room is Defence in Depth: three walls, sixteen controls and an attacker you can only slow down. The console does every sum.">
+<meta name="description" content="Security ideas you can play with, on an Atari 2600. Three rooms so far: slow an attacker down through three walls, watch the console crack your password, and put six firewall rules in the right order. The console does every sum.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090312'/%3E%3Crect x='3' y='9' width='10' height='4' fill='%23429e82'/%3E%3Crect x='17' y='9' width='12' height='4' fill='%23429e82'/%3E%3Crect x='3' y='16' width='18' height='4' fill='%234248c8'/%3E%3Crect x='25' y='16' width='4' height='4' fill='%234248c8'/%3E%3Crect x='3' y='23' width='6' height='4' fill='%239246c0'/%3E%3Crect x='13' y='23' width='16' height='4' fill='%239246c0'/%3E%3Crect x='13' y='2' width='4' height='4' fill='%23ff3b4f'/%3E%3C/svg%3E">
 <style>
 /* The landing page. The top of it is a box-art painting done in SVG, far
@@ -114,7 +114,7 @@ h2 { font-size: 1.7rem; margin: 4.5rem 0 1rem; }
 
 /* ---- the ticker ---- */
 .ticker { overflow: hidden; background: var(--sun); color: #1a0520; border-block: 3px solid #1a0520; font: 900 .95rem/1 var(--loud); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
-.ticker div { display: inline-block; padding: .7rem 0; animation: tick 46s linear infinite; }
+.ticker div { display: inline-block; padding: .7rem 0; animation: tick 60s linear infinite; }
 .ticker span { margin: 0 1.1rem; }
 .ticker span::after { content: "\2605"; margin-left: 2.2rem; color: #c4003f; }
 @keyframes tick { to { transform: translateX(-50%); } }
@@ -149,6 +149,7 @@ h2 { font-size: 1.7rem; margin: 4.5rem 0 1rem; }
 
 .player { width: 100%; height: min(82vh, 780px); border: 1px solid var(--line); background: #000; display: block; margin-top: 1rem; }
 .keys { color: var(--dim); font-size: .92rem; margin: .75rem 0 0; max-width: 52rem; }
+.keys b { color: var(--ink); font-weight: 600; }
 
 /* ---- the rooms as boxes on a shelf ---- */
 .shelf { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
@@ -586,8 +587,8 @@ footer p { max-width: 48rem; }
 </section>
 
 <div class="ticker" aria-hidden="true"><div>
-  <span>Three walls</span><span>Sixteen security controls</span><span>One red square</span><span>Two channels of sound</span><span>262 lines every frame</span><span>1.19 MHz of raw power</span><span>No processor in the cartridge</span><span>Risk never reaches zero</span><span>As seen on no television yet</span>
-  <span class="again">Three walls</span><span class="again">Sixteen security controls</span><span class="again">One red square</span><span class="again">Two channels of sound</span><span class="again">262 lines every frame</span><span class="again">1.19 MHz of raw power</span><span class="again">No processor in the cartridge</span><span class="again">Risk never reaches zero</span><span class="again">As seen on no television yet</span>
+  <span>Three walls</span><span>Sixteen security controls</span><span>One red square</span><span>A console that cracks passwords</span><span>Six firewall rules, three of them dead</span><span>Two channels of sound</span><span>262 lines every frame</span><span>1.19 MHz of raw power</span><span>No processor in the cartridge</span><span>Risk never reaches zero</span><span>As seen on no television yet</span>
+  <span class="again">Three walls</span><span class="again">Sixteen security controls</span><span class="again">One red square</span><span class="again">A console that cracks passwords</span><span class="again">Six firewall rules, three of them dead</span><span class="again">Two channels of sound</span><span class="again">262 lines every frame</span><span class="again">1.19 MHz of raw power</span><span class="again">No processor in the cartridge</span><span class="again">Risk never reaches zero</span><span class="again">As seen on no television yet</span>
 </div></div>
 
 <main class="wrap">
@@ -604,6 +605,7 @@ footer p { max-width: 48rem; }
     <p>In 1981 the painting on the box showed a starfighter and the screen showed four blocks. This page does the same and admits it. Nothing on an Atari 2600 is flash, so all the flash is up top.</p>
     <p>Under the painting is a real game. Hands-on Security Lab is a cartridge of security ideas you can play with, and its first room is Defence in Depth. You get three walls full of gaps, and sixteen controls to plug them with: a perimeter fence, CCTV, staff training, a firewall. Then you press fire and an attacker comes for the vault.</p>
     <p>You cannot stop them. Leave the open gaps far apart and the attacker has to run along each corridor looking for the next one, while the detection clock burns down. Slow them enough and they are caught.</p>
+    <p>Two more rooms came after it. In Crack Time the console is the attacker, and tries every word until it finds yours. In Rule Order you put six firewall rules in the right order, and find out which of them never did anything.</p>
     <p>There is no processor in the cartridge. The console's own 6507, at 1.19 MHz, does every sum.</p>
   </div>
 </section>
@@ -626,12 +628,16 @@ footer p { max-width: 48rem; }
 <section id="play">
   <h2>Play it here</h2>
   <iframe class="player" src="play/" title="Hands-on Security Lab in an Atari 2600 emulator" allow="fullscreen; gamepad; autoplay"></iframe>
-  <p class="keys">Press POWER ON, then Space twice to get past the menu and the help page. The arrow keys or W A S D are the stick and Space is fire. With the cursor on the attacker, fire launches the attack. Down moves the cursor to a wall, and left and right choose a gap. Fire on an open gap offers a control, left and right go through the others, and fire places it. Fire on a plugged gap takes the control out. RESET builds new walls and SELECT goes back to the menu. The cartridge has sound. The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
+  <p class="keys">Press POWER ON. The arrow keys or W A S D are the stick and Space is fire. Up and down choose a room, Space opens its help page, and Space again starts it. SELECT goes back to the menu and RESET starts a room again.</p>
+  <p class="keys"><b>Defence in Depth.</b> With the cursor on the attacker, fire launches the attack. Down moves the cursor to a wall, and left and right choose a gap. Fire on an open gap offers a control, left and right go through the others, and fire places it. Fire on a plugged gap takes the control out. This room has sound.</p>
+  <p class="keys"><b>Crack Time.</b> Left and right choose a letter of the word, or how the site keeps it. Up and down change it. Fire starts the search, and pauses it.</p>
+  <p class="keys"><b>Rule Order.</b> Up and down move the marker. Hold fire and push up or down to carry a rule with it.</p>
+  <p class="keys">The emulator is <a href="https://github.com/6502ts/6502.ts">Stellerator</a>, by Christian Speckner.</p>
 </section>
 
 <section id="rooms">
   <h2>The rooms</h2>
-  <p>One room is built, and only the first of its three levels. Five more are planned and not started. Each comes from Michael Borck's <a href="https://securitytoys.borck.education/">Security Toys</a>, web pages that each break one thing people wrongly believe about security.</p>
+  <p>Three rooms are built. Defence in Depth has the first of its three levels. Three more rooms are planned and not started. Each comes from Michael Borck's <a href="https://securitytoys.borck.education/">Security Toys</a>, web pages that each break one thing people wrongly believe about security.</p>
   <ul class="shelf">
     <li>
       <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Security Lab &middot; Room 1</span><span class="b-no">1</span>
@@ -642,29 +648,31 @@ footer p { max-width: 48rem; }
       <div class="where">Breaks "we bought a firewall, we're fine"</div>
       <p><b>Three walls of controls, an attacker and a clock.</b> Level 1 gives you all sixteen controls free. Level 2 adds a budget that buys less than half of them, and level 3 a risk matrix and a report to the board. Those two are designed and not built.</p>
     </li>
-    <li class="later">
-      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on Security Lab</span><span class="b-no">2</span>
-        <span class="b-title">Crack time</span><span class="b-rules"></span><span class="b-window">Planned</span></span>
-      <div class="no">Later</div>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Security Lab &middot; Room 2</span><span class="b-no">2</span>
+        <span class="b-title">Crack time</span><span class="b-tag">The console is the attacker</span><span class="b-rules"></span>
+        <img src="assets/crack.png" alt="The console on guess 1,208 for the word CAT, at 232 guesses a second"></span>
+      <div class="no">02 &middot; Playable</div>
       <h3>Crack Time</h3>
       <div class="where">Breaks "complexity is what matters"</div>
-      <p>The console brute-forces a hashed password while you watch. Four letters fall in seconds, and each letter more multiplies the wait.</p>
+      <p><b>Choose a word, and how the site keeps it. Then this console tries every word until it finds yours.</b> CAT falls in 8 seconds. Have the site hash it 32 times over and the worst case for three letters goes from 78 seconds to 33 minutes. You changed nothing about the password. The hash is FNV-1a, a real published one.</p>
+    </li>
+    <li>
+      <span class="box"><span class="b-brand">RetroVerse Studios<br>Hands-on Security Lab &middot; Room 3</span><span class="b-no">3</span>
+        <span class="b-title">Rule order</span><span class="b-tag">Three rules that do nothing</span><span class="b-rules"></span>
+        <img src="assets/rules.png" alt="Six firewall rules in a list, three with a dash for a number, and five kinds of traffic"></span>
+      <div class="no">03 &middot; Playable</div>
+      <h3>Rule Order</h3>
+      <div class="where">Breaks "a ruleset is a set"</div>
+      <p><b>Six firewall rules in a list, read from the top.</b> Three are spelled right and never reached, because a leftover ACCEPT sits above them. Hold fire and carry it to the bottom. Five of five right, and now the leftover rule is the one that does nothing.</p>
     </li>
     <li class="later">
-      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on Security Lab</span><span class="b-no">3</span>
+      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on Security Lab</span><span class="b-no">4</span>
         <span class="b-title">Cipher</span><span class="b-rules"></span><span class="b-window">Planned</span></span>
       <div class="no">Later</div>
       <h3>The Cipher Bureau</h3>
       <div class="where">Breaks "hashing is encryption"</div>
       <p>Encrypt a word with a key and turn it back. Hash it and there is no way back. Change one letter and the whole fingerprint changes.</p>
-    </li>
-    <li class="later">
-      <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on Security Lab</span><span class="b-no">4</span>
-        <span class="b-title">Rule order</span><span class="b-rules"></span><span class="b-window">Planned</span></span>
-      <div class="no">Later</div>
-      <h3>Rule Order</h3>
-      <div class="where">Breaks "a ruleset is a set"</div>
-      <p>Six firewall rules in a list. Reorder them with the stick. Packets come down as dots and stop at the first rule that matches.</p>
     </li>
     <li class="later">
       <span class="box soon"><span class="b-brand">RetroVerse Studios<br>Hands-on Security Lab</span><span class="b-no">5</span>
@@ -689,9 +697,10 @@ footer p { max-width: 48rem; }
   <h2>How it was made</h2>
   <ul class="facts">
     <li><b>No processor in the cartridge</b>128K of program in 64 slices, switched by the 3E scheme. The console's 6507 does every sum.</li>
-    <li><b>Checked against an answer key</b>The same game is written out in Python. A test plays about 10,000 frames on a cycle-exact model of the console and compares every variable on every frame.</li>
+    <li><b>Checked against an answer key</b>Each room is written out in Python as well. A test plays it for thousands of frames on a cycle-exact model of the console and compares every variable on every frame.</li>
     <li><b>Every frame counted</b>All 262 lines, frame after frame. Work is cut into pieces that fit the time between pictures.</li>
     <li><b>One kit, two cartridges</b>The menu, the text and the test tools are the <a href="https://github.com/retroverse-studios/atari-lab-kit">Atari lab kit</a>, shared with <a href="https://hands-on-ai.retroverse.studio/">Hands-on AI Lab</a>.</li>
+    <li><b>A real hash, slowly</b>Crack Time's hash is FNV-1a, and the 6507 takes 314 cycles a letter to do it. That is about 230 guesses a second for a word of three letters.</li>
     <li><b>The painting</b>The fortress at the top is an SVG drawing, and grander than the cartridge on purpose.</li>
     <li><b>Not yet</b>Nobody has run it on a real console. So far it has only run in emulators.</li>
   </ul>
@@ -722,7 +731,9 @@ footer p { max-width: 48rem; }
     ['choose', 'Pick a gap, then a control. Each control adds to the C, I and A gauges.', 'A white cursor on the second wall and the words BACKGROUND CHKS C2 I1 A0'],
     ['defended', 'Eleven gaps plugged, shown striped. The three left open are far apart.', 'Three walls with most gaps striped and three amber gauges'],
     ['attack', 'The attack. The red block is the attacker, and the bar across the top is the detection clock.', 'A red block between two walls, a red bar across the top and the words ATTACK! THE CLOCK RUNS'],
-    ['caught', 'Caught in the first corridor. The delay won the time.', 'The words CAUGHT! DELAY WON TIME and a score of caught 01, breached 00']
+    ['caught', 'Caught in the first corridor. The delay won the time.', 'The words CAUGHT! DELAY WON TIME and a score of caught 01, breached 00'],
+    ['crack', 'Crack Time. The console is on guess 1,208 for the word CAT, at 232 guesses a second.', 'Lines of text: THE SITE KEEPS 494E7327, GUESS AUR, TRIED 00001208, SPEED 0232 A SECOND, and a short bar'],
+    ['rules', 'Rule Order. The rules with a dash are never reached, and two kinds of traffic get the wrong answer.', 'A list of six firewall rules, three of them with a dash for a number, and five kinds of traffic with what each gets']
   ];
   var at = 4, img = document.getElementById('shot'), cap = document.getElementById('cap'), timer = null;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

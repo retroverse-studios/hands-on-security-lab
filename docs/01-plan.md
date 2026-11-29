@@ -1,6 +1,6 @@
 # Hands-on Security Lab: the plan
 
-**Status, 2026-11-29:** Defence in Depth's level 1 is built and passes its test. Its levels 2 and 3 are next. No other room is started.
+**Status, 2026-11-29:** three rooms are built and pass their tests: Defence in Depth at its first level, Crack Time and Rule Order. Defence in Depth's levels 2 and 3 are designed and not built.
 
 ## What it is
 
@@ -23,9 +23,9 @@ From Security Toys and AI Toys, and held by every room in both labs:
 | Toy | What it breaks | On the 2600 | Fit |
 |---|---|---|---|
 | **Defence in Depth** | "we bought a firewall, we're fine" | A game in three levels. `rooms/defence-in-depth.md` | Very good. **First** |
-| **Crack Time** | "complexity is what matters" | The console really does brute-force a hashed password while you watch. Four letters fall in seconds; each letter more multiplies the wait, and the count of guesses a second is on screen. Then change how the password was stored and the same search slows a thousandfold. The toy's lesson, felt as waiting | Very good |
+| **Crack Time** | "complexity is what matters" | The console is the attacker. It hashes every guess, A, B, ... AA, AB, ... and compares it with what the site kept. CAT falls in 8 seconds. Keep it hashed 32 times over and three letters go from 78 seconds to 33 minutes at worst. `rooms/crack-time.md` | **Built** |
 | **The Cipher Bureau** | "hashing is encryption" | Encrypt a word with a key and turn it back. Hash it and there is no way back; change one letter and the whole fingerprint changes. A real published hash on a 6507 would be a good line for the box. Whether one runs in a second or a minute is not known: to be measured | Good |
-| **Rule Order** | "a ruleset is a set" | Six firewall rules as a list. Reorder them with the stick; packets come down as dots and stop at the first rule that matches. Dead rules go dim | Good |
+| **Rule Order** | "a ruleset is a set" | Six firewall rules as a list, five kinds of traffic. Hold fire and carry a rule up or down. A packet goes down the list and stops at the first rule that matches. A rule nothing reaches has a dash for its number. `rooms/rule-order.md` | **Built** |
 | **Detection Dial** | base-rate neglect | Two histograms and a threshold. Hands-on AI Lab plans the same room as Threshold dial; write it once, in whichever lab gets there first | Good |
 | **Query Builder** | injection as magic | The query assembling as you pick input. It is all text, and 24 characters a line is narrow for SQL | Possible |
 | **EXIF Drop** | "a photo is a picture" | | No. It needs photographs |
@@ -39,7 +39,7 @@ Each of these limits this cartridge as it limits the AI lab. `kit/KIT.md` has th
 
 - **Colour.** The kit's picture is one colour. Defence in Depth has a kernel of its own for its walls, which the kit allows (`KIT.md`, "A kernel of your own"). It needed nothing changed in the kit.
 - **Sound.** The kit makes none and leaves the registers to the room. Defence in Depth has its own.
-- **A menu with pages.** Four rooms at most.
+- **Room for text.** Help pages have to be in the kit's one data slice, and it has 17 bytes free. The next room with a help page needs the kit to read help from a second slice, or a page cut from somewhere.
 
 Changes to the kit are made in `../atari-lab-kit`, not in `kit/`: `KIT.md`, "Changing the kit".
 
@@ -48,4 +48,5 @@ Changes to the kit are made in `../atari-lab-kit`, not in `kit/`: `KIT.md`, "Cha
 1. **Defence in Depth, level 1.** Done: `rooms/defence-in-depth.md`. Michael has not yet played it.
 2. Levels 2 and 3. Level 2 first: a budget, costs on the controls' lines, a way to seek funding.
 3. A landing page and a place to play it. Done 2026-11-29 at Michael's word: https://hands-on-security.retroverse.studio/. It has no card on the studio's site yet.
-4. Crack Time, then the Cipher Bureau, then Rule Order.
+4. **Crack Time and Rule Order.** Done 2026-11-29: `rooms/crack-time.md`, `rooms/rule-order.md`. Michael has not yet played them.
+5. The Cipher Bureau, then Detection Dial.
