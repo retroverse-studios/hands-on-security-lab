@@ -4,7 +4,7 @@ Security ideas you can play with, on an Atari 2600. A sibling of [Hands-on AI La
 
 **Play it in a browser: [hands-on-security.retroverse.studio](https://hands-on-security.retroverse.studio/)**
 
-**Status, 2026-11-29: five rooms.** Each passes its test. They have been seen in emulators and not yet on a console.
+**Status, 2026-11-29: five rooms.** Each passes its test. The cartridge has been played in Stella, in the browser and on a real Atari 2600 from a Harmony cartridge.
 
 - **Defence in Depth**: three walls with gaps, 16 controls to plug them with, an attacker, a detection clock, and sound. Level 1 of three.
 - **Crack Time**: choose a word and how the site keeps it, and the console itself tries every word until it finds yours.
@@ -32,7 +32,7 @@ make run ARGS="--frames 300 fire@60 fire@120"    # frame by frame, with a profil
 make release    # copy the ROM to downloads/ for the browser player
 ```
 
-To play your own build in a browser: `make release`, then `python3 -m http.server` in this folder, and open `http://localhost:8000/`. `python3 kit/tools/check_page.py` checks in headless Chrome that the player runs the ROM, and it passes. Or open the ROM in Stella, and set the cartridge type to 3E if Stella does not find it by itself. Stella has not been tried on this cartridge.
+To play your own build in a browser: `make release`, then `python3 -m http.server` in this folder, and open `http://localhost:8000/`. `python3 kit/tools/check_page.py` checks in headless Chrome that the player runs the ROM, and it passes. Or open the ROM in Stella, and set the cartridge type to 3E if Stella does not find it by itself. The cartridge has been played in Stella.
 
 ## Layout
 
