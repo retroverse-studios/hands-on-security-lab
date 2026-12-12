@@ -50,6 +50,6 @@ To play your own build in a browser: `make release`, then `python3 -m http.serve
 
 ## How this is made
 
-Michael Borck sets the direction and decides. The code, the tools that check it and the documents are written with generative AI, and are checked by the scripts kept beside them.
+Michael Borck sets the direction and decides. The code, the tools that check it and the documents are written with generative AI, and are checked by the scripts kept beside them. [`AI-USE.md`](AI-USE.md) has the full account.
 
 Source code and ROMs: MIT licence (`LICENSE`). Documents and the landing page: CC BY-NC-SA 4.0 (`LICENSE-DOCS`). The browser player is Stellerator by Christian Speckner (`play/LICENSE-stellerator.md`). Atari is a trademark of its owner, which has no connection with this project.
