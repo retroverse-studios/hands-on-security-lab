@@ -16,12 +16,11 @@ Security ideas you can play with, on an Atari 2600. A sibling of [Hands-on AI La
 
 ## Read these
 
-1. `docs/HANDOVER.md`: where things stand and where to start.
-2. `docs/00-original-concept.md`: the idea, in Michael's words.
-3. `docs/01-plan.md`: the plan. Which of Michael's [Security Toys](https://securitytoys.borck.education/) become rooms.
-4. `docs/rooms/`: a specification for each room. `defence-in-depth.md` is a game in three levels, the first built. The other four are whole.
-5. `kit/KIT.md`: the lab kit's manual. What a room is and how it is tested.
-6. `docs/decisions.md`: what is settled and what is open.
+1. `docs/00-original-concept.md`: the idea, in Michael's words.
+2. `docs/01-plan.md`: the plan and where things stand. Which of Michael's [Security Toys](https://securitytoys.borck.education/) become rooms.
+3. `docs/rooms/`: a specification for each room. `defence-in-depth.md` is a game in three levels, the first built. The other four are whole.
+4. `kit/KIT.md`: the lab kit's manual. What a room is and how it is tested.
+5. `docs/decisions.md`: what is settled and what is open.
 
 ## Build
 

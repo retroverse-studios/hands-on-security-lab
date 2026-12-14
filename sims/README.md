@@ -1,6 +1,6 @@
 # sims/
 
-The Python model of each room, in whole numbers the 6507 can match: the answer key its test compares the cartridge with. A model is not the game and is not on the cartridge. `docs/HANDOVER.md` says how they are used.
+The Python model of each room, in whole numbers the 6507 can match: the answer key its test compares the cartridge with. A model is not the game and is not on the cartridge. `docs/01-plan.md`, under House rules, says how they are used.
 
 | File | Room |
 |---|---|
