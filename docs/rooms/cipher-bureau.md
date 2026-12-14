@@ -77,10 +77,6 @@ A throw of the dice that lands beyond the place is thrown again in the next unit
 
 It covers the room before any scramble, 29 scrambles, a second press of fire before the first is finished, and RESET. The model's own checks run 200 scrambles and get 200 different alphabets.
 
-## Not checked
-
-- Nobody has played it. It has been driven by scripts and looked at as screenshots.
-
 ## Choices made in building it, for Michael
 
 - **One exhibit of six.** Caesar, the two modern ciphers, hashing and the quiz are left out. So is the toy's dossier look. The misconception this room breaks is the toy's second one, "a huge keyspace means security", and not its first, "hashing is encryption". Crack Time hashes, and a room that sets a hash beside a cipher could follow.

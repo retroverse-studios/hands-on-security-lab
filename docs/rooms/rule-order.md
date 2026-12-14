@@ -116,7 +116,6 @@ It watches 600 frames of packets, carries the leftover rule to the bottom and to
 
 ## Not checked
 
-- Nobody has played it. It has been driven by scripts and looked at as screenshots.
 - Thirteen lines six rows apart is as tight as the kit's letters go. Whether it reads well on a television has not been seen.
 
 ## Choices made in building it, for Michael

@@ -106,7 +106,6 @@ It runs CAT to the end, AB (past Z into AA), C hashed slowly, Z and ZZ both ways
 
 ## Not checked
 
-- Nobody has played it. It has been driven by scripts and looked at as screenshots.
 - No search of four or five letters has been run to the end. The model says no two words of up to three letters hash alike. For five letters it does not say: with 32 bits and 12 million words, another word with the same hash before yours is possible, at about 3 chances in a thousand. If that happens the room says it is cracked and shows the other word, which is what a real site would accept too.
 - The speeds change when the room's code changes, because a pass either fits before the picture or does not. The test fails when they drift 10% from the model's, and the model's numbers are then measured again.
 

@@ -91,7 +91,6 @@ It goes through fire's three thresholds on all three detectors, holds the stick 
 
 ## Not checked
 
-- Nobody has played it. It has been driven by scripts and looked at as screenshots.
 - The toy says "about 31 analysts" where this room says 30.5, and its specification says 6 for the best detector where its page says 7. The toy's page rounds up to whole analysts; this room shows the tenth, which is the toy's own "analyst shifts" figure.
 
 ## Choices made in building it, for Michael
