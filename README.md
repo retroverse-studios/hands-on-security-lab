@@ -4,6 +4,8 @@ Security ideas you can play with, on an Atari 2600. A sibling of [Hands-on AI La
 
 **Play it in a browser: [hands-on-security.retroverse.studio](https://hands-on-security.retroverse.studio/)**
 
+**The manual:** [`MANUAL.md`](MANUAL.md) says what security is, what each room shows and where its idea came from.
+
 **Status, 2026-11-29: five rooms.** Each passes its test. The cartridge has been played in Stella, in the browser and on a real Atari 2600 from a Harmony cartridge.
 
 - **Defence in Depth**: three walls with gaps, 16 controls to plug them with, an attacker, a detection clock, and sound. Level 1 of three.

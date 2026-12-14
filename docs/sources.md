@@ -12,7 +12,7 @@ Where each claim in this folder comes from, and how it was read.
 | How often each kind of board is contained: the table in `rooms/defence-in-depth.md` | `python3 sims/did_model.py`, 400 attacks a board, 2,000 for the fully plugged one |
 | The longest each unit of work takes: the table in the same page | `make run` with a script of pushes, and a second script that plugs all 14 gaps, 2026-11-29 |
 | The picture: walls, gaps, stripes, cursor, attacker, clock, gauges, text. The attacker waits at clocks 78 to 81; the cursor sat at 92 to 99 over a gap at block 19 | Screenshots from the atari-2600 checker's emulator (6502.ts, `--cart 3E`), looked at by Claude, 2026-11-29. Not Stella, not Gopher2600, not a console, not a person playing |
-| What the lab kit does and how fast | The kit's own tests and Hands-on AI Lab's, in those folders. `kit/KIT.md` and `../ai-on-the-2600/docs/sources.md` |
+| What the lab kit does and how fast | The kit's own tests and Hands-on AI Lab's, in those folders. `kit/KIT.md` and `../hands-on-ai-lab/docs/sources.md` |
 
 ## 2. Read
 
@@ -30,6 +30,37 @@ Where each claim in this folder comes from, and how it was read.
 | Detection Dial's events: the three detectors, their bell curves and seeds, the attacks' scores, 4 minutes an alert, 480 a shift | [`detection-dial/SPEC.md`](https://github.com/michael-borck/security-toys/blob/main/detection-dial/SPEC.md) and the toy's `index.html`, read 2026-11-29. `sims/dd_model.py` runs its mulberry32 dice and gets every number in the specification's table |
 | That 26 letters can be swapped about in 403 septillion ways | 26! = 403,291,461,126,605,635,584,000,000, worked out in `sims/cb_model.py` |
 | That swapping letters leaves letter counts as they were, and E and T commonest in English | The Cipher Bureau's exhibit 02 and its specification, read 2026-11-29. The room's message was chosen and its counts are the model's own |
+
+## 2a. The manual's history
+
+Each date, name and story in `MANUAL.md` was first written from a generative AI model's memory, then checked on the web on 2026-12-14 by a research agent, also a generative AI model. The manual was corrected from its report. Read through the agent's report, not first hand.
+
+| Claim | Where |
+|---|---|
+| "Security is a process, not a product" | Schneier, "The Process of Security", April 2000, schneier.com |
+| James Reason, psychologist; *Human Error*, 1990; the cheese picture settled later, in his 1997 book | A. Hopkins's paper at openresearch-repository.anu.edu.au; en.wikipedia.org/wiki/James_Reason |
+| Defence in depth: a military idea, then nuclear engineering, then computing | en.wikipedia.org/wiki/Defence_in_depth. The order of the last two rests on a search summary of an NRC page that would not load |
+| Needham and one-way hashes for passwords | en.wikipedia.org/wiki/Roger_Needham, citing Wilkes, *Time-Sharing Computer Systems*, 1968. Wilkes's own words were not read. Schneier credits Needham and Mike Guy together |
+| Morris and Thompson, "Password Security: A Case History", CACM, November 1979, Bell Laboratories; slower encryption, salt | The paper, at rist.tech.cornell.edu/6431papers/MorrisThompson1979.pdf |
+| RockYou, December 2009, over 32 million passwords in plain text, since used as a dictionary | en.wikipedia.org/wiki/RockYou |
+| FNV: for hash tables, not for secrets | en.wikipedia.org/wiki/Fowler–Noll–Vo_hash_function |
+| First packet-filter firewalls, from 1987 | en.wikipedia.org/wiki/Firewall_(computing) |
+| Cheswick and Bellovin, 1994, at AT&T Bell Labs | en.wikipedia.org/wiki/Firewalls_and_Internet_Security |
+| Wool, IEEE Computer, June 2004: 37 rule sets, every one with a mistake, more in the more complicated | The paper, at avishaiwool.sites.tau.ac.il |
+| Shadowed rules | Google Cloud's firewall insights documentation |
+| Radar and hits against false alarms, from 1941 | en.wikipedia.org/wiki/Receiver_operating_characteristic |
+| Denning, "An Intrusion-Detection Model", 1986 and 1987 | en.wikipedia.org/wiki/Intrusion_detection_system |
+| Axelsson, 1999 | cerias.purdue.edu/apps/reports_and_papers/view/2815 |
+| The shop, 2013: up to 40 million cards, alerts raised and not acted on | en.wikipedia.org/wiki/2013_Target_data_breach |
+| Al-Kindi, ninth century, Baghdad | en.wikipedia.org/wiki/Al-Kindi |
+| Phelippes, 1586; Mary executed 8 February 1587 | en.wikipedia.org/wiki/Babington_Plot |
+| *The Gold-Bug*, 1843; the Dancing Men | en.wikipedia.org/wiki/Frequency_analysis |
+| *The Code Book*, 1999; *The Cuckoo's Egg*, 1989, and its 75 cents | en.wikipedia.org/wiki/The_Code_Book, /The_Cuckoo's_Egg_(book) |
+| E and T the commonest letters in English | en.wikipedia.org/wiki/Letter_frequency |
+
+Changed after the check: Reason's cheese was dated 1990 (the model is 1990, the picture later); Wool's mistakes were "nearly all" (every one); Mary's death was put in 1586 (1587).
+
+Not looked up: the cross-references to the other labs' rooms, read from those labs' manuals; the paragraph "What security is", which is argument, not history.
 
 ## 3. Guesses
 

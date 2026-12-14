@@ -6,7 +6,7 @@ Some people in the Atari 2600 scene would rather not play or support cartridges 
 
 - Wrote the code: the 6507 assembly for the menu and the five rooms in [`src/`](src/), Defence in Depth's sound, and the generators in [`tools/`](tools/) that write each room's text and tables into the ROM.
 - Wrote the tools that check it: a Python model of each room in [`sims/`](sims/) and the tests in [`tests/`](tests/).
-- Wrote the documents: the README, the plan, room specifications, decisions and sources in [`docs/`](docs/).
+- Wrote the documents: the README, the manual in [`MANUAL.md`](MANUAL.md), and the plan, room specifications, decisions and sources in [`docs/`](docs/).
 - Made the landing page, including the painting at its top. The painting is a drawing made by a script, `tools/make_scene.py`. The screenshots under it are the cartridge's own.
 - Turned five of my [Security Toys](https://securitytoys.borck.education/) into rooms, working from the toys' specifications.
 - Looked at screenshots from one emulator, in addition to my own play.
